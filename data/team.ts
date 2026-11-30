@@ -106,18 +106,6 @@ const team = [
 
   // Tools Developer
   {
-    name: "Mohammad Parsa Mortazavi",
-    job: "Tools Developer",
-    image: "https://avatars.githubusercontent.com/u/127190407",
-    links: [
-      {
-        website: "https://mpmms.ir",
-        github: "https://github.com/mpmms",
-        mastodon: "https://techhub.social/@mpmms",
-      },
-    ],
-  },
-  {
     name: "Aydin Rahbaran",
     job: "Tools Developer",
     image: "https://avatars.githubusercontent.com/u/154819637",
@@ -126,17 +114,6 @@ const team = [
         website: "https://codewizaard.ir",
         github: "https://github.com/code-wizaard",
         mastodon: "https://techhub.social/@codewizaard",
-      },
-    ],
-  },
-  {
-    name: "Ali Safamanesh",
-    job: "Tools & XFCE Iso Developer",
-    image: "https://avatars.githubusercontent.com/u/136700107?v=4",
-    links: [
-      {
-        github: "https://github.com/daradege",
-        website: "https://daradege.top"
       },
     ],
   },
@@ -151,38 +128,6 @@ const team = [
     ],
   },
   {
-    name: "Parviz",
-    job: "Contributor",
-    image: "https://avatars.githubusercontent.com/u/230838397",
-    links: [
-      {
-        github: "https://github.com/parvizsudo",
-      },
-    ],
-  },
-  {
-    name: "Abdorrahman iran Nezhad",
-    job: "Software engineer,Video & Photo Editor",
-    image: "https://avatars.githubusercontent.com/u/214778140",
-    links: [
-      {
-        github: "https://github.com/abdor1",
-      },
-    ],
-  },
-  {
-    name: "Soroush Alinia",
-    job: "Contributor",
-    image: "https://avatars.githubusercontent.com/u/199381946?v=4",
-    links: [
-      {
-        github: "https://github.com/soroushalinia",
-        website: "https://soroushalinia.ir",
-        twitter: "https://x.com/xero_dl",
-        linkedin: "https://linkedin.com/in/soroushalinia",
-      },
-    ],
-  },
   // Contributor
   {
     name: "Meshya",

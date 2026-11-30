@@ -127,7 +127,6 @@ const team = [
       },
     ],
   },
-  {
   // Contributor
   {
     name: "Meshya",

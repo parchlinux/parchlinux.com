@@ -46,6 +46,26 @@ const contributors: Contributor[] = [
     id: "@gnkalk",
     image: "https://avatars.githubusercontent.com/gnkalk",
   },
+  {
+    name:"Parviz",
+    id: "@parvizSudo",
+    image: "https://avatars.githubusercontent.com/u/230838397",
+  },
+  {
+    name:"Soroush Alinia",
+    id:"@soroushalinia",
+    image: "https://avatars.githubusercontent.com/u/199381946?v=4",
+  },
+  {
+    name:"MohammadParsa Mortazavi",
+    id:"@mpmms",
+    image:"https://avatars.githubusercontent.com/u/127190407",
+  },
+  {
+    name:"Ali Safamanesh",
+    id:"@daradege",
+    image:"https://avatars.githubusercontent.com/u/136700107?v=4",
+  },
 ];
 
 export default contributors;

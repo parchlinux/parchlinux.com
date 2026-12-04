@@ -126,7 +126,7 @@ export default async function LocaleLayout({
         <Script id="matomo-tag-manager" strategy="afterInteractive">
           {`
             var _mtm = window._mtm = window._mtm || [];
-            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});
+            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start', 'locale': '${locale}'});
             (function() {
               var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
               g.async=true; g.src='https://analytics.parchlinux.com/js/container_WRR1KCGu.js'; s.parentNode.insertBefore(g,s);
@@ -143,7 +143,7 @@ export default async function LocaleLayout({
         } antialiased relative overflow-x-hidden min-h-screen flex flex-col`}
       >
         <NextIntlClientProvider>
-          <MatomoTagManager />
+          <MatomoTagManager locale={locale} />
           <ThemeProvider defaultTheme="system">
             <SidebarProvider defaultOpen={false}>
               <div className="relative min-h-screen flex flex-col overflow-hidden">

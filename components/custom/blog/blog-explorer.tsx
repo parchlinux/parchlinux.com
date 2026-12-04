@@ -3,7 +3,7 @@
 import { BlogPostMeta } from "@/lib/blog";
 import { ArrowUpRight, Clock3, Rss, Search, Sparkles, X } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { getBlogCopy } from "./blog-copy";
 
 function formatDate(date: string, locale: string) {
@@ -71,6 +71,18 @@ export default function BlogExplorer({
       return categoryMatch && queryMatch;
     });
   }, [posts, category, query, copy.all, locale]);
+
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (trimmed.length < 2) return;
+
+    const timer = window.setTimeout(() => {
+      window._paq = window._paq || [];
+      window._paq.push(["trackSiteSearch", trimmed, category, filtered.length]);
+    }, 800);
+
+    return () => window.clearTimeout(timer);
+  }, [query, category, filtered.length]);
 
   return (
     <div className="container mx-auto max-w-7xl px-4 sm:px-6 md:px-8">

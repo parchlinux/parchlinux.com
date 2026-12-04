@@ -6,10 +6,11 @@ import { Suspense, useEffect, useRef } from "react";
 declare global {
   interface Window {
     _mtm?: Array<Record<string, unknown>>;
+    _paq?: Array<unknown[]>;
   }
 }
 
-function MatomoRouteTracker() {
+function MatomoRouteTracker({ locale }: { locale: string }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const isInitialMount = useRef(true);
@@ -25,20 +26,20 @@ function MatomoRouteTracker() {
     // Defer by a frame so Next.js finishes updating document.title for the new route.
     const frameId = window.requestAnimationFrame(() => {
       window._mtm = window._mtm || [];
-      window._mtm.push({ event: "spa.pageview" });
+      window._mtm.push({ event: "spa.pageview", locale });
     });
 
     return () => window.cancelAnimationFrame(frameId);
-  }, [pathname, search]);
+  }, [pathname, search, locale]);
 
   return null;
 }
 
 /** Tracks client-side Next.js App Router navigations in Matomo Tag Manager. */
-export function MatomoTagManager() {
+export function MatomoTagManager({ locale }: { locale: string }) {
   return (
     <Suspense fallback={null}>
-      <MatomoRouteTracker />
+      <MatomoRouteTracker locale={locale} />
     </Suspense>
   );
 }

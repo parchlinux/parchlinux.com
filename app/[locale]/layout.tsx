@@ -11,6 +11,7 @@ import Script from "next/script";
 import "../globals.css";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/custom/layouts/app-sidebar";
+import { MatomoTagManager } from "@/components/custom/layouts/matomo-tag-manager";
 
 const sairaSans = Saira({
   variable: "--font-saira-sans",
@@ -122,18 +123,13 @@ export default async function LocaleLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppSchema) }}
         />
-        <Script id="matomo-analytics" strategy="afterInteractive">
+        <Script id="matomo-tag-manager" strategy="afterInteractive">
           {`
-            var _paq = window._paq = window._paq || [];
-            /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-            _paq.push(['trackPageView']);
-            _paq.push(['enableLinkTracking']);
+            var _mtm = window._mtm = window._mtm || [];
+            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});
             (function() {
-              var u="//analytics.parchlinux.com/";
-              _paq.push(['setTrackerUrl', u+'matomo.php']);
-              _paq.push(['setSiteId', '1']);
               var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-              g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+              g.async=true; g.src='https://analytics.parchlinux.com/js/container_WRR1KCGu.js'; s.parentNode.insertBefore(g,s);
             })();
           `}
         </Script>
@@ -147,6 +143,7 @@ export default async function LocaleLayout({
         } antialiased relative overflow-x-hidden min-h-screen flex flex-col`}
       >
         <NextIntlClientProvider>
+          <MatomoTagManager />
           <ThemeProvider defaultTheme="system">
             <SidebarProvider defaultOpen={false}>
               <div className="relative min-h-screen flex flex-col overflow-hidden">

@@ -249,7 +249,7 @@ export default function Footer() {
             {footerColumns.map((col) => (
               <FooterColumn key={col.titleKey}>
                 <h3 className="text-sm pt-1 font-semibold">
-                  {t(`columns.${col.titleKey}.title`)}
+                  {t(`columns.${col.titleKey}.title` as any)}
                 </h3>
                 {col.items.map((item) =>
                   item.internal ? (
@@ -258,7 +258,7 @@ export default function Footer() {
                       href={`/${locale}${item.href}`}
                       className="text-muted-foreground text-sm block hover:underline"
                     >
-                      {t(`columns.${col.titleKey}.items.${item.labelKey}`)}
+                      {t(`columns.${col.titleKey}.items.${item.labelKey}` as any)}
                     </Link>
                   ) : (
                     <Link
@@ -268,7 +268,7 @@ export default function Footer() {
                       rel="noopener noreferrer"
                       className="text-muted-foreground text-sm block hover:underline"
                     >
-                      {t(`columns.${col.titleKey}.items.${item.labelKey}`)}
+                      {t(`columns.${col.titleKey}.items.${item.labelKey}` as any)}
                     </Link>
                   )
                 )}

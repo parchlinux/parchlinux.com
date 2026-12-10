@@ -69,14 +69,7 @@ export default function IndexPage({ params }: PageProps<"/[locale]">) {
           <HeroSection
             title={
               <h2 className="xl:text-[2.8rem] lg:text-[1.8rem] text-2xl font-extrabold xl:leading-14">
-                {t.rich("chooseTitle", {
-                  gnome: (chunks) => (
-                    <span className="text-parch">{chunks}</span>
-                  ),
-                  plasma: (chunks) => (
-                    <span className="text-parch">{chunks}</span>
-                  ),
-                })}
+                {t("chooseTitle")}
               </h2>
             }
             description={

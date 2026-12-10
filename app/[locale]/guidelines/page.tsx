@@ -27,7 +27,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { routing } from "@/i18n/routing";
 import { Locale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { use } from "react";
+import { ComponentType, use } from "react";
 
 export const dynamic = "force-static";
 
@@ -83,7 +83,17 @@ export default function GuidelinesPage({ params }: Props) {
   const t = useTranslations("GuidelinesPage");
   const isFa = locale === "fa";
 
-  const principlesList = [
+  type PrincipleKey =
+    | "patient"
+    | "welcoming"
+    | "considerate"
+    | "respectful"
+    | "kind"
+    | "understanding";
+  type SpaceKey = "forum" | "telegram" | "discord";
+  type IconComponent = ComponentType<{ className?: string }>;
+
+  const principlesList: { key: PrincipleKey; icon: IconComponent; color: string; accentBg: string; num: string }[] = [
     {
       key: "patient",
       icon: Sparkles,
@@ -128,7 +138,7 @@ export default function GuidelinesPage({ params }: Props) {
     },
   ];
 
-  const spacesList = [
+  const spacesList: { key: SpaceKey; href: string; icon: IconComponent; badgeColor: string }[] = [
     {
       key: "forum",
       href: "https://forum.parchlinux.com/",

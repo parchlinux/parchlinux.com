@@ -23,7 +23,7 @@ const features = [
     titleKey: "optimizedFonts",
     descriptionKey: "optimizedFontsDescription",
   },
-];
+] as const;
 
 const IconSection = () => {
   const t = useTranslations("IconSection");

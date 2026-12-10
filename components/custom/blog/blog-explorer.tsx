@@ -49,7 +49,7 @@ export default function BlogExplorer({
   locale: string;
 }) {
   const copy = getBlogCopy(locale);
-  const [category, setCategory] = useState(copy.all);
+  const [category, setCategory] = useState<string>(copy.all);
   const [query, setQuery] = useState("");
 
   const featured = posts.find((post) => post.featured) ?? posts[0];

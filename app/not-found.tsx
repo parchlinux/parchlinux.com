@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { Saira } from "next/font/google";
+import { IBM_Plex_Sans } from "next/font/google";
 
-const saira = Saira({
-  variable: "--font-saira-sans",
+const ibmPlexSans = IBM_Plex_Sans({
+  variable: "--font-ibm-plex-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -11,7 +12,7 @@ export default function GlobalNotFound() {
   return (
     <html lang="en" dir="ltr" className="h-full" suppressHydrationWarning>
       <body
-        className={`${saira.variable} ${saira.className} antialiased min-h-screen flex flex-col bg-background text-foreground`}
+        className={`${ibmPlexSans.variable} ${ibmPlexSans.className} antialiased min-h-screen flex flex-col bg-background text-foreground`}
       >
         <main className="flex min-h-[75vh] flex-1 flex-col items-center justify-center gap-5 px-6 text-center">
           <p className="text-sm font-semibold tracking-[0.2em] text-muted-foreground">404</p>

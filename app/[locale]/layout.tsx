@@ -8,14 +8,22 @@ import { SidebarProvider } from "@/components/ui/sidebar";
 import { routing } from "@/i18n/routing";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { Saira } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 
-const saira = Saira({
-  variable: "--font-saira-sans",
+const ibmPlexSans = IBM_Plex_Sans({
+  variable: "--font-ibm-plex-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -98,8 +106,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 
   const isFa = locale === "fa";
   const fontClasses = isFa
-    ? `${estedad.variable} ${estedad.className}`
-    : `${saira.variable} ${saira.className}`;
+    ? `${estedad.variable} ${estedad.className} ${ibmPlexMono.variable}`
+    : `${ibmPlexSans.variable} ${ibmPlexSans.className} ${ibmPlexMono.variable}`;
 
   const softwareAppSchema = {
     "@context": "https://schema.org",
@@ -126,7 +134,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     >
       <body
         style={{
-          fontFamily: isFa ? "var(--Estedad)" : "var(--font-saira-sans)",
+          fontFamily: isFa ? "var(--Estedad)" : "var(--font-ibm-plex-sans)",
         }}
         className={`${fontClasses} antialiased relative min-h-screen flex flex-col`}
         suppressHydrationWarning
@@ -157,20 +165,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             <SidebarProvider defaultOpen={false}>
               <div className="relative min-h-screen flex flex-col overflow-clip w-full">
                 <AppSidebar />
-                <div
-                  className="bg-grid z-[-1] absolute w-[150%] h-190 opacity-5 -top-44 -start-10 pointer-events-none"
-                  aria-hidden="true"
-                />
                 <Header />
-                <main id="main-content" className="md:mt-32 mt-28 flex-1">
+                <main id="main-content" className="md:mt-28 mt-24 flex-1">
                   {children}
                 </main>
                 <Footer />
                 <ResponsiveMotion />
-                <div
-                  className="bg-grid-reverse z-[-1] absolute w-[150%] h-190 opacity-5 md:-bottom-85 bottom-0 -start-20 pointer-events-none"
-                  aria-hidden="true"
-                />
               </div>
             </SidebarProvider>
           </ThemeProvider>

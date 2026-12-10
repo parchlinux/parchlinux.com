@@ -1,0 +1,15 @@
+/* TEAM */
+Project: Parch GNU/Linux
+Site: https://parchlinux.com
+Contact: contact@parchlinux.com
+GitHub: https://github.com/parchlinux
+Forum: https://forum.parchlinux.com
+
+Founders: Sohrab Behdani, Parsa
+Team Leader: Erfan Arabi
+Maintainers & Contributors: See https://parchlinux.com/en/team and https://parchlinux.com/en/contributors
+
+/* SITE */
+Standards: HTML5, CSS3, WCAG 2.2 AA
+Framework: Next.js, Tailwind CSS, next-intl
+Languages: English (en), Persian (fa)

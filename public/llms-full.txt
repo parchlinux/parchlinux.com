@@ -1,0 +1,86 @@
+# Parch GNU/Linux — Full Reference for AI Agents
+
+> Independent, Arch-based, rolling-release GNU/Linux distribution focused on simplicity, usability, performance, customization, and software freedom.
+
+- Official Website: https://parchlinux.com
+- English Root: https://parchlinux.com/en
+- Persian Root: https://parchlinux.com/fa
+- GitHub Organization: https://github.com/parchlinux
+- Community Forum: https://forum.parchlinux.com
+- Developer Portal: https://developer.parchlinux.com
+- Wiki: https://wikinext.parchlinux.com
+- Manual Pages: https://man.parchlinux.com
+- Feedback Portal: https://feedback.parchlinux.com
+- Contact Email: contact@parchlinux.com
+- License: GPL-3.0 (https://www.gnu.org/licenses/gpl-3.0.html)
+
+---
+
+## 1. Public Website Routes
+
+### English (`/en`)
+- `/en` — Homepage (overview, desktop presentation, key differentiators, editions, ecosystem, latest blog posts, community links)
+- `/en/download` — Official ISO downloads, checksums, verification commands, system requirements, and quick-start steps
+- `/en/features` — Detailed system specifications, first-boot setup, Parch tools, and Parch vs. Arch comparison
+- `/en/install` — Step-by-step installation guide (USB creation with Ventoy/Rufus/Etcher/dd, UEFI/Secure Boot, Calamares, Btrfs, first update)
+- `/en/repo` — Pacman repositories (`world` and `void`) and Flathub proxy mirror instructions
+- `/en/blog` — Official blog, release notes, and announcements (`/en/blog/rss.xml` for RSS)
+- `/en/team` — Project maintainers, founders, and designers
+- `/en/contributors` — Community contributors
+- `/en/guidelines` — Community guidelines
+- `/en/presskit` — Brand and press kit
+- `/en/privacy` — Privacy policy (zero OS telemetry, self-hosted Matomo with DNT support)
+
+### Persian (`/fa`)
+Equivalent localized routes exist under `/fa` (`/fa/download`, `/fa/features`, `/fa/install`, `/fa/repo`, `/fa/blog`, `/fa/team`, `/fa/contributors`, `/fa/guidelines`, `/fa/presskit`, `/fa/privacy`).
+
+---
+
+## 2. Official Editions & Release Status
+
+Verify current links and checksums at https://parchlinux.com/en/download before recommending an image.
+
+### Stable / Official Desktop Editions (x86_64)
+1. **KDE Plasma** (`Parchlinux-plasma-latest.iso`, ~3.4 GiB)
+   - Best for Windows switchers and power users seeking full customization.
+2. **GNOME** (`Parchlinux-gnome-latest.iso`, ~2.8 GiB)
+   - Best for a clean, distraction-free Wayland workflow.
+3. **XFCE** (`Parchlinux-XFCE-latest.iso`, ~2.8 GiB)
+   - Best for older laptops and low-RAM hardware.
+
+### Preview / Experimental Projects (NOT Stable Releases)
+- **Hyprland (Release Candidate / Beta)** (`Parchlinux-hyprland-latest.iso`, ~3.3 GiB)
+  - Dynamic tiling Wayland compositor preview build. Explicitly labeled as Release Candidate (Beta).
+- **Parch Immutable (Alpha)**
+  - Experimental immutable variant documented on the blog; not a general-purpose stable release.
+
+---
+
+## 3. Minimum & Recommended Hardware Requirements
+
+- Architecture: 64-bit dual-core processor (`x86_64`)
+- Memory: 2 GB RAM minimum (4 GB+ recommended)
+- Storage: 20 GB available disk space
+- Installation Media: 4 GB+ USB flash drive
+- Firmware note: Disable Secure Boot in UEFI/BIOS before booting the Live USB unless custom keys are enrolled.
+
+---
+
+## 4. Key Parch Engineering & Tools
+
+- **Calamares Graphical Installer**: Preconfigured guided installation with dual-boot and manual partitioning support.
+- **Automatic Btrfs Snapshots**: Pre- and post-update Btrfs subvolume snapshots so users can roll back from the boot menu if a rolling update causes issues.
+- **ParchStore**: Native graphical software center supporting official Arch repositories, AUR, Flathub, `.deb` package conversion/installation, and AppImage management.
+- **Parch Kernel Manager**: One-click switching between standard, LTS, and Zen Linux kernels.
+- **MirrorMan**: Rust-based mirror ranking utility.
+- **Parch GameHub & Parch To Go**: Gaming utilities and mobile device integration.
+- **Local PAM TOTP 2FA**: Offline two-factor authentication without cloud dependencies.
+- **Persian/RTL & Project Hamnava**: Out-of-the-box Persian fonts, RTL layout, Jalali calendar, and Project Hamnava for offline screen-reader accessible installation for blind and low-vision users.
+- **Zero Telemetry**: No OS telemetry, usage profiling, or crash reporting.
+
+---
+
+## 5. Pacman Repositories
+
+Parch provides `world` (stable) and `void` (testing/unstable) Pacman repositories at `https://mirror.parchlinux.ir/$repo/$arch`, configured with `SigLevel = Required DatabaseOptional` after trusting `parch-keyring`.
+See https://parchlinux.com/en/repo for full instructions, including the Flathub proxy mirror.

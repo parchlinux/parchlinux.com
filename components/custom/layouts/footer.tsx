@@ -218,8 +218,8 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="w-full mt-auto pt-12 md:pb-8 pb-4">
-      <div className="container mx-auto max-w-7xl px-6 md:px-8 flex flex-col md:flex-row justify-between gap-6">
+    <footer className="w-full mt-auto border-t border-border/60 pt-10 md:pb-8 pb-6">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 flex flex-col md:flex-row justify-between gap-6">
         <FooterSect className="w-full">
           <FooterContent className="lg:flex flex-wrap justify-between gap-8 w-full">
             <FooterColumn className="lg:order-first order-last flex flex-col sm:items-start items-center gap-2 sm:m-0 mx-auto col-span-2">

@@ -82,11 +82,13 @@ const DownloadCard = ({
               </span>
               <div className="space-y-2">
                 {hashs.map((hashItem) => (
-                  <div
+                  <button
+                    type="button"
                     key={hashItem.version}
                     onClick={() => copyHash(hashItem.hash, hashItem.version)}
-                    className="flex items-center justify-between gap-2 bg-muted/50 hover:bg-muted/80 border border-border/60 hover:border-primary/40 rounded-xl px-3 py-2 cursor-pointer transition-colors group/hash"
+                    className="flex w-full items-center justify-between gap-2 bg-muted/50 hover:bg-muted/80 border border-border/60 hover:border-primary/40 rounded-xl px-3 py-2 cursor-pointer transition-colors group/hash text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     title={t("clickToCopy")}
+                    aria-label={`${t("checksum")} ${hashItem.version}: ${hashItem.hash}. ${t("clickToCopy")}`}
                   >
                     <div className="flex items-center gap-2 min-w-0 flex-1">
                       <span className="shrink-0 text-[11px] font-bold px-1.5 py-0.5 rounded bg-primary/15 text-primary">
@@ -102,13 +104,13 @@ const DownloadCard = ({
                           <span className="text-[11px] text-green-500 font-medium">
                             {t("copied")}
                           </span>
-                          <Check size={14} className="text-green-500" />
+                          <Check size={14} className="text-green-500" aria-hidden="true" />
                         </>
                       ) : (
-                        <Copy size={14} />
+                        <Copy size={14} aria-hidden="true" />
                       )}
                     </div>
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>
@@ -145,7 +147,7 @@ const DownloadCard = ({
               </div>
               <div className="flex flex-col text-start">
                 <span className="font-bold text-sm leading-tight text-white dark:text-black">
-                  {link.title}
+                  {link.title}{" "}
                 </span>
                 <span className="text-xs opacity-90 font-normal text-white/90 dark:text-black/90">
                   {t("size")}: {link.size} • {t("buildDate")}: {link.date}

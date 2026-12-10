@@ -104,11 +104,25 @@ export function estimateReadingTime(content: string) {
   return Math.max(1, Math.ceil(words / 220));
 }
 
+function normalizeCategory(raw: string, locale: BlogLocale): string {
+  const value = raw.trim();
+  if (locale === "en") {
+    const lower = value.toLowerCase();
+    if (lower === "release" || lower === "releases") return "Releases";
+    if (lower === "uncategorized") return "Blog";
+    return value || "General";
+  }
+  if (value === "رلیز" || value === "انتشار") return "انتشار";
+  if (value === "بدون دسته‌بندی") return "عمومی";
+  return value || "عمومی";
+}
+
 function postFromFile(filePath: string, locale: BlogLocale): BlogPost {
   const source = fs.readFileSync(filePath, "utf8");
   const { attributes, content } = parseFrontmatter(source);
   const filename = path.basename(filePath, path.extname(filePath));
   const slug = stripQuotes(attributes.slug || filename);
+  const rawCategory = stripQuotes(attributes.category || (locale === "fa" ? "عمومی" : "General"));
 
   return {
     slug,
@@ -116,7 +130,7 @@ function postFromFile(filePath: string, locale: BlogLocale): BlogPost {
     description: stripQuotes(attributes.description || ""),
     date: stripQuotes(attributes.date || new Date().toISOString()),
     updated: attributes.updated ? stripQuotes(attributes.updated) : undefined,
-    category: stripQuotes(attributes.category || (locale === "fa" ? "عمومی" : "General")),
+    category: normalizeCategory(rawCategory, locale),
     tags: parseArray(attributes.tags || ""),
     author: stripQuotes(attributes.author || "Parch GNU/Linux"),
     image: attributes.image ? stripQuotes(attributes.image) : undefined,

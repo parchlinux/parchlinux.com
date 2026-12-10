@@ -172,6 +172,8 @@ export default function Footer() {
       items: [
         { labelKey: "features", href: "/features", internal: true },
         { labelKey: "download", href: "/download", internal: true },
+        { labelKey: "install", href: "/install", internal: true },
+        { labelKey: "privacy", href: "/privacy", internal: true },
       ],
     },
     {
@@ -276,7 +278,11 @@ export default function Footer() {
             ))}
             <FooterColumn className="sm:order-last order-first flex flex-col items-center sm:items-start gap-2 lg:w-fit w-full max-w-74 mx-auto sm:mx-0 sm:col-span-1 col-span-2">
               <Select onValueChange={changeLanguage} defaultValue={locale}>
-                <SelectTrigger className="w-full rounded-full" dir="auto">
+                <SelectTrigger
+                  className="w-full rounded-full"
+                  dir="auto"
+                  aria-label={t("languageSelect.placeholder")}
+                >
                   <SelectValue placeholder={t("languageSelect.placeholder")} />
                 </SelectTrigger>
                 <SelectContent>
@@ -293,6 +299,8 @@ export default function Footer() {
                 <Button
                   variant="outline"
                   size="icon"
+                  aria-label={locale === "fa" ? "تم سیستم" : "System theme"}
+                  aria-pressed={mounted && theme === "system"}
                   className={cn(
                     "rounded-s-full border-e-0",
                     mounted && theme === "system" && "bg-foreground! text-background!"
@@ -304,6 +312,8 @@ export default function Footer() {
                 <Button
                   variant="outline"
                   size="icon"
+                  aria-label={locale === "fa" ? "تم روشن" : "Light theme"}
+                  aria-pressed={mounted && theme === "light"}
                   className={cn(
                     "border-x-0",
                     mounted && theme === "light" && "bg-foreground! text-background!"
@@ -315,6 +325,8 @@ export default function Footer() {
                 <Button
                   variant="outline"
                   size="icon"
+                  aria-label={locale === "fa" ? "تم تیره" : "Dark theme"}
+                  aria-pressed={mounted && theme === "dark"}
                   className={cn(
                     "rounded-e-full",
                     mounted && theme === "dark" && "bg-foreground! text-background!"

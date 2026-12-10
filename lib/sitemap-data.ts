@@ -72,11 +72,14 @@ export function getStaticPageConfigs(): RouteConfig[] {
     { path: "", priority: 1.0, changeFrequency: "weekly", lastModified: siteReleaseDate },
     { path: "/features", priority: 0.9, changeFrequency: "weekly", lastModified: siteReleaseDate },
     { path: "/download", priority: 0.9, changeFrequency: "monthly", lastModified: downloadReleaseDate },
+    { path: "/install", priority: 0.85, changeFrequency: "monthly", lastModified: siteReleaseDate },
     { path: "/blog", priority: 0.85, changeFrequency: "weekly", lastModified: latestPostDate },
     { path: "/repo", priority: 0.85, changeFrequency: "monthly", lastModified: siteReleaseDate },
     { path: "/team", priority: 0.75, changeFrequency: "monthly", lastModified: siteReleaseDate },
     { path: "/contributors", priority: 0.75, changeFrequency: "monthly", lastModified: siteReleaseDate },
     { path: "/guidelines", priority: 0.75, changeFrequency: "monthly", lastModified: siteReleaseDate },
+    { path: "/presskit", priority: 0.7, changeFrequency: "monthly", lastModified: siteReleaseDate },
+    { path: "/privacy", priority: 0.6, changeFrequency: "yearly", lastModified: siteReleaseDate },
   ];
 }
 

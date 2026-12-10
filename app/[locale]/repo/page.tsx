@@ -78,21 +78,23 @@ export default function RepoPage({ params }: Props) {
   const t = useTranslations("RepoPage");
   const isFa = locale === "fa";
 
-  const worldRepoConfig = `[world]
-SigLevel = Optional TrustAll
+  const worldRepoConfig = `# First install parch-keyring, or initialize pacman-key before adding:
+[world]
+SigLevel = Required DatabaseOptional
 Server = https://mirror.parchlinux.ir/$repo/$arch`;
 
   const voidRepoConfig = `[void]
-SigLevel = Optional TrustAll
+SigLevel = Required DatabaseOptional
 Server = https://mirror.parchlinux.ir/$repo/$arch`;
 
-  const combinedConfig = `[world]
-SigLevel = Optional TrustAll
+  const combinedConfig = `# Ensure parch-keyring is installed and trusted via pacman-key first
+[world]
+SigLevel = Required DatabaseOptional
 Server = https://mirror.parchlinux.ir/$repo/$arch
 
 # Testing / Unstable repository (optional)
 # [void]
-# SigLevel = Optional TrustAll
+# SigLevel = Required DatabaseOptional
 # Server = https://mirror.parchlinux.ir/$repo/$arch`;
 
   const copyLabel = isFa ? "کپی" : "Copy";
@@ -115,7 +117,7 @@ Server = https://mirror.parchlinux.ir/$repo/$arch
   };
 
   return (
-    <main className="relative pb-20 sm:pb-28">
+    <div className="relative pb-20 sm:pb-28">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -554,6 +556,6 @@ Server = https://mirror.parchlinux.ir/$repo/$arch
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

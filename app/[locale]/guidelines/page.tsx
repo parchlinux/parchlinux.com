@@ -177,7 +177,7 @@ export default function GuidelinesPage({ params }: Props) {
   };
 
   return (
-    <main className="relative pb-20 sm:pb-28">
+    <div className="relative pb-20 sm:pb-28">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -441,6 +441,6 @@ export default function GuidelinesPage({ params }: Props) {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

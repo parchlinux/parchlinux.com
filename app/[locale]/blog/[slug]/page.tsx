@@ -105,7 +105,7 @@ export default async function BlogPostPage({
   const BackIcon = locale === "fa" ? ArrowRight : ArrowLeft;
 
   return (
-    <main className="blog-article-page pb-16 sm:pb-24">
+    <div className="blog-article-page pb-16 sm:pb-24">
       <ReadingProgress />
       <script
         type="application/ld+json"
@@ -231,6 +231,6 @@ export default async function BlogPostPage({
           </section>
         )}
       </div>
-    </main>
+    </div>
   );
 }

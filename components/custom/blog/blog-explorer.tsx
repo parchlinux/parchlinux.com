@@ -248,7 +248,12 @@ export default function BlogExplorer({
               {posts.length} {copy.articles}
             </span>
             <span className="rounded-full border border-border bg-background/70 px-4 py-2">
-              {Math.max(0, categories.length - 1)} {copy.category}
+              {Math.max(0, categories.length - 1)}{" "}
+              {locale === "en"
+                ? categories.length - 1 === 1
+                  ? "category"
+                  : "categories"
+                : copy.category}
             </span>
             <a
               href={`/${locale}/blog/rss.xml`}

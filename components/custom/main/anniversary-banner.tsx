@@ -24,9 +24,9 @@ export default function AnniversaryBanner() {
               <span className="rounded-full border border-primary/40 px-2.5 py-0.5 text-[11px] font-medium text-parch">
                 {t("badge")}
               </span>
-              <h2 className="text-sm sm:text-base font-semibold text-foreground">
+              <p className="text-sm sm:text-base font-semibold text-foreground">
                 {t("title")}
-              </h2>
+              </p>
             </div>
             <p className="mt-1.5 text-xs text-muted-foreground line-clamp-2 sm:line-clamp-1">
               {t("description")}

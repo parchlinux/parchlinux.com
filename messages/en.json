@@ -1,12 +1,12 @@
 {
   "AnniversaryBanner": {
     "badge": "New Release",
-    "title": "Parch Store 0.4.0 Release",
+    "title": "ParchStore 0.4.0 Release",
     "description": "Parch Doctor maintenance tools, .deb package installer and converter, AppImage management, and full Arabic localization.",
     "cta": "Read release notes"
   },
   "HeadSection": {
-    "title": "We have a <ready>ready-to-go</ready> OS!",
+    "title": "Arch Linux, <ready>ready out of the box</ready>",
     "features": {
       "easyInstallation": "Easy installation",
       "highPerformance": "High-performance",
@@ -14,15 +14,15 @@
       "userFriendly": "User-friendly UI",
       "poweredByArch": "Powered by Arch"
     },
-    "description": "ParchLinux, which stands for Persian Arch, is a Linux distribution based on the popular and versatile <arch>Arch Linux</arch>. It aims to provide a streamlined, <userFriendly>user-friendly</userFriendly> experience while maintaining the customizability and <performance>performance</performance> that Arch Linux is known for."
+    "description": "Parch Linux (Persian Arch) is an <arch>Arch-based</arch> distribution built for a <userFriendly>user-friendly</userFriendly> experience with <performance>Btrfs rollbacks</performance>, ParchStore, and full Persian/RTL support."
   },
   "Index": {
     "workTitle": "Do your daily <work>work</work> easily",
-    "workDescription": "Parch comes with the tools you need, a simple installer, the full Arch repositories and a good-looking desktop you can make your own, and it stays fast while you do.",
-    "codingTitle": "<coding>Coding</coding> like a geek",
-    "codingDescription": "Every programming tool you need is in the repositories, and one command installs it.",
+    "workDescription": "Parch comes with the tools you need, a simple installer, the full Arch repositories and a clean desktop you can make your own, and it stays fast while you do.",
+    "codingTitle": "Built for <coding>developers</coding>",
+    "codingDescription": "Every programming toolchain you need is in the Arch repositories, ready to install with a single command.",
     "chooseTitle": "Choose your perfect desktop environment",
-    "chooseDescription": "Parch officially supports three desktops: Plasma, GNOME and XFCE. Use whichever one you are comfortable with.",
+    "chooseDescription": "Parch officially ships KDE Plasma, GNOME, and XFCE editions, plus a Hyprland Release Candidate for tiling Wayland workflows.",
     "updateTitle": "Always stay <update>up to date</update>",
     "updateDescription": "Parch is a rolling release, so new versions of your apps arrive as they come out, and you never reinstall for a new release.",
     "aurTitle": "Now you have <aur>AUR*</aur> power",
@@ -63,7 +63,9 @@
         "title": "Product",
         "items": {
           "features": "Features",
-          "download": "Download"
+          "download": "Download",
+          "install": "Install Guide",
+          "privacy": "Privacy Policy"
         }
       },
       "resources": {
@@ -94,7 +96,7 @@
     "problemMessage": {
       "line1": "Do you have a problem?",
       "line2": {
-        "part1": "Visit the",
+        "part1": "Visit the ",
         "forum": "Forum",
         "part2": ""
       }
@@ -118,11 +120,11 @@
       "raspberry": "Parch for Raspberry Pi"
     },
     "descriptions": {
-      "kde": "KDE is an international team co-operating on development and distribution of Free, Open Source Software for desktop and portable computing.",
-      "gnome": "GNOME is developed in collaboration with the wider free software community to create a focused, elegant, and user-friendly desktop experience.",
-      "xfce": "XFCE is a lightweight desktop environment for Unix-like operating systems. It aims to be fast and low on system resources, while still being visually appealing and user friendly.",
-      "hyprland": "Hyprland is a dynamic tiling Wayland compositor that provides fluid animations and modern aesthetics without sacrificing performance. Please note that this edition is currently a Release Candidate (Beta). We warmly invite you to test it, share your feedback, and join our community on the Parch Forum at forum.parchlinux.com.",
-      "raspberry": "Raspberry Pi is a series of small single-board computers with the best level software with GNOME depends."
+      "kde": "Best for Windows switchers and power users. Ships KDE Plasma 6 preconfigured with ParchStore, Btrfs snapshot rollbacks, Kernel Manager, and full Persian/RTL support.",
+      "gnome": "Best for a focused, distraction-free Wayland workspace. Includes ParchStore, automatic Btrfs rollbacks, and tuned Persian fonts and keyboard layouts out of the box.",
+      "xfce": "Best for older laptops and low-RAM PCs. Delivers a fast, lightweight desktop with full Arch repository access, ParchStore, and Btrfs rollback safety.",
+      "hyprland": "Best for keyboard-driven Wayland enthusiasts. A dynamic tiling compositor pre-tuned for Parch. Currently a Release Candidate (Beta); share feedback on forum.parchlinux.com.",
+      "raspberry": "Single-board computer build for Raspberry Pi with GNOME."
     },
     "downloadTitles": {
       "x64": "Download for x64",
@@ -188,7 +190,7 @@
     "releaseCandidate": "Release Candidate (Beta)",
     "officialEdition": "Official Edition",
     "copied": "Copied!",
-    "checksum": "Checksum (MD5)",
+    "checksum": "MD5 Checksum (Legacy)",
     "feedbackForum": "Report feedback on Forum"
   },
   "BlogSection": {
@@ -425,7 +427,7 @@
       "title": "Parch Flatpak Proxy Mirror",
       "announcement": "Parch Flatpak repository is now live and accessible.",
       "description": "This repository provides a reliable proxy mirror for upstream Flathub, designed to overcome network restrictions and censorship in regions like Iran.",
-      "supportedDistros": "Supported distributions: Any Linux distribution with Flatpak support, including Parch Linux, Arch Linux, Fedora, Ubuntu, Debian, openSUUSE, and Linux Mint",
+      "supportedDistros": "Supported distributions: Any Linux distribution with Flatpak support, including Parch Linux, Arch Linux, Fedora, Ubuntu, Debian, openSUSE, and Linux Mint",
       "steps": {
         "title": "How to Use Flatpak Proxy",
         "step1": {

@@ -53,7 +53,7 @@ export function AppSidebar() {
     },
     {
       title: t("wiki"),
-      url: "https://wiki.parchlinux.com/",
+      url: `https://wiki.parchlinux.com/${locale}`,
       out: true,
       icon: BookOpen,
     },
@@ -147,7 +147,7 @@ export function AppSidebar() {
 
             <div className="mt-3 grid grid-cols-2 gap-2">
               <Button
-                className="h-12 rounded-xl bg-gradient-to-r from-emerald-400 to-sky-500 font-semibold text-white shadow-md shadow-emerald-500/10 hover:opacity-90"
+                className="h-12 rounded-xl bg-[var(--parch-solid)] font-semibold text-white hover:opacity-90 dark:bg-primary dark:text-primary-foreground"
                 onClick={closeMenu}
                 asChild
               >

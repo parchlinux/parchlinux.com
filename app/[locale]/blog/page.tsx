@@ -51,7 +51,7 @@ export default async function BlogPage({
   const copy = getBlogCopy(locale);
 
   return (
-    <main className="blog-page pb-12 sm:pb-20">
+    <div className="blog-page pb-12 sm:pb-20">
       <section className="container mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6 sm:pb-14 md:px-8 lg:pt-8">
         <div className="relative mx-auto max-w-5xl text-center">
           <h1 className="text-balance text-[2.5rem] font-extrabold leading-[1.16] tracking-tight sm:text-5xl lg:leading-[1.05]">
@@ -66,6 +66,6 @@ export default async function BlogPage({
       </section>
 
       <BlogExplorer posts={posts} locale={locale} />
-    </main>
+    </div>
   );
 }

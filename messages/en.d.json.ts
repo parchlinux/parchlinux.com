@@ -9,7 +9,7 @@ declare const messages: {
     "cta": "Read release notes"
   },
   "HeadSection": {
-    "title": "Arch Linux, <ready>ready out of the box</ready>",
+    "title": "Parch Linux, <ready>ready out of the box</ready>",
     "features": {
       "easyInstallation": "Easy installation",
       "highPerformance": "High-performance",

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -273,7 +274,7 @@ export default function Footer() {
                 )}
               </FooterColumn>
             ))}
-            <FooterColumn className="sm:order-last order-first flex flex-col items-start gap-2 lg:w-fit w-full max-w-74 sm:col-span-1 col-span-2">
+            <FooterColumn className="sm:order-last order-first flex flex-col items-center sm:items-start gap-2 lg:w-fit w-full max-w-74 mx-auto sm:mx-0 sm:col-span-1 col-span-2">
               <Select onValueChange={changeLanguage} defaultValue={locale}>
                 <SelectTrigger className="w-full rounded-full" dir="auto">
                   <SelectValue placeholder={t("languageSelect.placeholder")} />
@@ -288,7 +289,7 @@ export default function Footer() {
                 </SelectContent>
               </Select>
 
-              <ButtonGroup className="mt-2" dir="ltr">
+              <ButtonGroup className="mx-auto mt-2 justify-center" dir="ltr">
                 <Button
                   variant="outline"
                   size="icon"
@@ -324,9 +325,9 @@ export default function Footer() {
                 </Button>
               </ButtonGroup>
 
-              <div className="mt-2 text-center sm:text-start">
+              <div className="mt-2 w-full text-center">
                 <p className="text-xs">{t("problemMessage.line1")}</p>
-                <p className="flex gap-1 text-xs ">
+                <p className="flex justify-center gap-1 text-xs">
                   {t("problemMessage.line2.part1")}
                   <span className="flex text-parch">
                     <Link

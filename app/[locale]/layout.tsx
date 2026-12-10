@@ -1,41 +1,15 @@
 import Footer from "@/components/custom/layouts/footer";
 import Header from "@/components/custom/layouts/header";
 import ResponsiveMotion from "@/components/custom/layouts/responsive-motion";
+import { AppSidebar } from "@/components/custom/layouts/app-sidebar";
+import { MatomoTagManager } from "@/components/custom/layouts/matomo-tag-manager";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SidebarProvider } from "@/components/ui/sidebar";
 import { routing } from "@/i18n/routing";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { Saira } from "next/font/google";
-import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import Script from "next/script";
-import "../globals.css";
-import { SidebarProvider } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/custom/layouts/app-sidebar";
-import { MatomoTagManager } from "@/components/custom/layouts/matomo-tag-manager";
-
-const sairaSans = Saira({
-  variable: "--font-saira-sans",
-  subsets: ["latin"],
-});
-
-const Estedad = localFont({
-  src: [
-    {
-      path: "../../public/fonts/Estedad-Light.woff2",
-      weight: "300",
-    },
-    {
-      path: "../../public/fonts/Estedad-Medium.woff2",
-      weight: "400",
-    },
-    {
-      path: "../../public/fonts/Estedad-Bold.woff2",
-      weight: "700",
-    },
-  ],
-  variable: "--Estedad",
-});
 
 export const dynamic = "force-static";
 
@@ -50,19 +24,17 @@ type Props = {
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const isFa = locale === "fa";
-
   const title = isFa ? "پارچ گنو/لینوکس | Parch GNU/Linux" : "Parch GNU/Linux";
   const description = isFa
     ? "پارچ لینوکس، یک توزیع کارآمد، سبک و کاربرپسند بر پایه آرچ لینوکس با ابزارهای اختصاصی و پشتیبانی کامل از زبان فارسی."
     : "Parch Linux is a Persian Arch-based Linux distribution that provides a streamlined, user-friendly experience with full Persian language support.";
   const ogDescription = isFa
     ? "توزیع آزاد و جامعه‌محور مبتنی بر آرچ لینوکس، ساده، پرسرعت، زیبا و آماده به کار برای کارهای روزمره و تخصصی."
-    : "A Persian Arch-based Linux distribution: streamlined, user-friendly, and community-driven.";
+    : "A Persian Arch-based GNU/Linux distribution: streamlined, user-friendly, and community-driven.";
 
   return {
     title,
     description,
-    metadataBase: new URL("https://parchlinux.com"),
     alternates: {
       canonical: `https://parchlinux.com/${locale}`,
       languages: {
@@ -82,14 +54,9 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: LayoutProps<"/[locale]">) {
+export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) {
-    notFound();
-  }
+  if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
   const softwareAppSchema = {
@@ -98,51 +65,38 @@ export default async function LocaleLayout({
     name: "Parch GNU/Linux",
     operatingSystem: "Linux",
     applicationCategory: "OperatingSystem",
-    description:
-      locale === "fa"
-        ? "پارچ لینوکس یک توزیع کارآمد و کاربرپسند مبتنی بر آرچ لینوکس با ابزارهای اختصاصی و پشتیبانی کامل است."
-        : "Parch Linux is a modern, accessible, and high-performance operating system powered by Arch Linux.",
+    description: locale === "fa"
+      ? "پارچ لینوکس یک توزیع کارآمد و کاربرپسند مبتنی بر آرچ لینوکس با ابزارهای اختصاصی و پشتیبانی کامل است."
+      : "Parch Linux is a modern, accessible, and high-performance operating system powered by Arch Linux.",
     url: `https://parchlinux.com/${locale}`,
     downloadUrl: `https://parchlinux.com/${locale}/download`,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     license: "https://www.gnu.org/licenses/gpl-3.0.html",
   };
 
   return (
-    <html
-      className="h-full overflow-x-hidden"
-      lang={locale}
-      dir={locale === "en" ? "ltr" : "rtl"}
-      suppressHydrationWarning
-    >
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppSchema) }}
-        />
-        <Script id="matomo-tag-manager" strategy="afterInteractive">
-          {`
-            var _mtm = window._mtm = window._mtm || [];
-            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start', 'locale': '${locale}'});
-            (function() {
-              var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-              g.async=true; g.src='https://analytics.parchlinux.com/js/container_WRR1KCGu.js'; s.parentNode.insertBefore(g,s);
-            })();
-          `}
-        </Script>
-      </head>
-      <body
-        suppressHydrationWarning
-        className={`${
-          locale === "en" ? sairaSans.variable : Estedad.variable
-        } ${
-          locale === "en" ? sairaSans.className : Estedad.className
-        } antialiased relative overflow-x-hidden min-h-screen flex flex-col`}
-      >
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppSchema) }} />
+      <Script id="matomo-tag-manager" strategy="afterInteractive">
+        {`
+          var _mtm = window._mtm = window._mtm || [];
+          _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start', 'locale': '${locale}'});
+          (function() {
+            var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+            g.async=true; g.src='https://analytics.parchlinux.com/js/container_WRR1KCGu.js'; s.parentNode.insertBefore(g,s);
+          })();
+        `}
+      </Script>
+      <div
+  lang={locale}
+  dir={locale === "en" ? "ltr" : "rtl"}
+  style={{
+    fontFamily: locale === "fa"
+      ? "var(--Estedad)"
+      : "var(--font-saira-sans)",
+  }}
+  className="antialiased relative min-h-screen overflow-x-hidden flex flex-col"
+>
         <NextIntlClientProvider>
           <MatomoTagManager locale={locale} />
           <ThemeProvider defaultTheme="system">
@@ -159,7 +113,7 @@ export default async function LocaleLayout({
             </SidebarProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
-      </body>
-    </html>
+      </div>
+    </>
   );
 }

@@ -5,9 +5,9 @@ import {
   BookOpen,
   Download,
   Globe,
+  Layers,
   MessagesSquare,
   Newspaper,
-  Sparkles,
   X,
 } from "lucide-react";
 import {
@@ -43,7 +43,7 @@ export function AppSidebar() {
     {
       title: t("features"),
       url: `/${locale}/features`,
-      icon: Sparkles,
+      icon: Layers,
       out: false,
     },
     {

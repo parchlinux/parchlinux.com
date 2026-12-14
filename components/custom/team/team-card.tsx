@@ -51,7 +51,7 @@ const TeamCard = ({
   const badgeStyle = getRoleBadgeVariant(role);
 
   return (
-    <Card className="group relative flex flex-col justify-between h-full overflow-hidden rounded-2xl border border-border/70 bg-card/80 p-5 sm:p-6 backdrop-blur-md transition-all duration-300 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5">
+    <Card className="group relative flex flex-col justify-between h-full overflow-hidden rounded-2xl border border-border/70 bg-card/80 p-5 sm:p-6 transition-colors duration-200 hover:border-primary/50">
       {/* Top Profile Content */}
       <div className="flex flex-col items-center text-center space-y-4">
         {/* Avatar with refined container & subtle hover zoom */}

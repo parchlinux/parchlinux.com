@@ -11,7 +11,7 @@ import {
   Globe2,
   ExternalLink,
   MessageSquare,
-  Sparkles,
+  Package,
   CheckCircle2,
 } from "lucide-react";
 import {
@@ -360,7 +360,7 @@ Server = https://mirror.parchlinux.ir/$repo/$arch
           <div className="relative overflow-hidden rounded-3xl border border-primary/30 bg-card p-6 sm:p-8 mb-8 shadow-sm">
             <div className="relative z-10 flex flex-col gap-3">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/15 text-primary text-xs font-semibold w-fit">
-                <Sparkles className="w-3.5 h-3.5" />
+                <Package className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t("flatpak.announcement")}</span>
               </div>
               <p className="text-base sm:text-lg text-foreground font-medium leading-relaxed">

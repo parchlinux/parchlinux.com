@@ -54,7 +54,7 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
         {
           id: "dev",
           label: "محیط توسعه",
-          badge: "Arch Base",
+          badge: "پایه آرچ",
           title: "آماده برای برنامه‌نویسی و ابزارهای خط فرمان",
           description:
             "تمام ابزارهای توسعه، کامپایلرها و مخازن به‌روز آرچ با pacman و AUR بدون تاخیر در دسترس‌اند.",
@@ -144,7 +144,7 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveId(tab.id)}
-                className={`min-h-10 rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                className={`min-h-10 rounded-lg px-4 py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                   isActive
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "border border-border bg-background/70 text-muted-foreground hover:text-foreground hover:border-foreground/30"
@@ -172,7 +172,7 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
         </div>
 
         <div className="lg:col-span-4 space-y-5">
-          <span className="inline-block rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-parch">
+          <span className="inline-block rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-parch">
             {current.badge}
           </span>
           <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground leading-snug">
@@ -184,7 +184,7 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
           <div className="pt-1 flex flex-wrap items-center gap-3">
             <Link
               href={`/${locale}/download`}
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
             >
               <Download className="size-4" aria-hidden="true" />
               <span>{isFa ? "دریافت ISO" : "Get this edition"}</span>

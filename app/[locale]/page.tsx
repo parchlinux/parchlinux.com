@@ -4,13 +4,30 @@ import { routing } from "@/i18n/routing";
 import { getAllPosts } from "@/lib/blog";
 import { sponsors } from "@/data/sponsors";
 import DesktopShowcase from "@/components/custom/main/desktop-showcase";
+import {
+  BtrfsSnapshotsVector,
+  DesktopHardwareVector,
+  ParchStoreVector,
+} from "@/components/custom/main/apple-vectors";
 import { Locale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import {
+  Accessibility,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
+  Code2,
   Download,
+  Feather,
+  FolderGit2,
+  Layers,
+  Monitor,
+  Package,
+  RefreshCw,
+  RotateCcw,
+  ShoppingBag,
+  Terminal,
 } from "lucide-react";
 
 export const dynamic = "force-static";
@@ -30,21 +47,25 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
   const pillars = isFa
     ? [
         {
+          icon: RotateCcw,
           num: "01",
           title: "اسنپ‌شات خودکار Btrfs",
           body: "پیش و پس از هر به‌روزرسانی به‌صورت خودکار نقطه بازیابی ساخته می‌شود تا در صورت بروز خطا با یک انتخاب از منوی بوت به وضعیت قبلی برگردید.",
         },
         {
+          icon: ShoppingBag,
           num: "02",
           title: "پارچ‌استور و ابزارهای سیستمی",
           body: "فروشگاه یکپارچه ParchStore برای Arch، AUR، Flathub، .deb و AppImage در کنار Kernel Manager و MirrorMan (نوشته‌شده با Rust).",
         },
         {
+          icon: Accessibility,
           num: "03",
           title: "فارسی‌سازی بومی و پروژه هم‌نوا",
           body: "پشتیبانی کامل از RTL، فونت‌های بهینه، تقویم جلالی و پروژه هم‌نوا برای نصب کاملاً آفلاین با صفحه‌خوان برای کاربران نابینا.",
         },
         {
+          icon: RefreshCw,
           num: "04",
           title: "پایه غلتان آرچ، بدون تله‌متری",
           body: "هم‌راستا با مخازن رسمی Arch Linux، همیشه به‌روز بدون نیاز به نصب مجدد و بدون هیچ‌گونه ردیابی یا جمع‌آوری داده کاربر.",
@@ -52,21 +73,25 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
       ]
     : [
         {
+          icon: RotateCcw,
           num: "01",
           title: "Automatic Btrfs rollbacks",
           body: "Pre- and post-update snapshots are created automatically so you can recover cleanly from the boot menu if an update breaks.",
         },
         {
+          icon: ShoppingBag,
           num: "02",
           title: "ParchStore & system utilities",
           body: "One native app store for Arch repos, AUR, Flathub, .deb, and AppImage, paired with Kernel Manager and Rust-based MirrorMan.",
         },
         {
+          icon: Accessibility,
           num: "03",
           title: "Persian/RTL & Project Hamnava",
           body: "First-class RTL layout, tuned Persian fonts, Jalali calendar, and Project Hamnava for offline screen-reader accessible installation.",
         },
         {
+          icon: RefreshCw,
           num: "04",
           title: "Rolling Arch base, zero telemetry",
           body: "Aligned closely with upstream Arch Linux so software stays current without reinstalls, with zero telemetry or user tracking.",
@@ -76,24 +101,28 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
   const editions = isFa
     ? [
         {
+          icon: Monitor,
           name: "KDE Plasma",
           status: "رسمی",
           isPreview: false,
           fit: "مناسب برای مهاجران از ویندوز و کاربران حرفه‌ای که شخصی‌سازی کامل می‌خواهند.",
         },
         {
+          icon: Layers,
           name: "GNOME",
           status: "رسمی",
           isPreview: false,
           fit: "مناسب برای محیط مدرن Wayland، متمرکز و بدون شلوغی با میانبرهای کیبورد.",
         },
         {
+          icon: Feather,
           name: "XFCE",
           status: "رسمی",
           isPreview: false,
           fit: "مناسب برای سخت‌افزارهای قدیمی‌تر و سیستم‌هایی با حافظه رم محدود.",
         },
         {
+          icon: Terminal,
           name: "Hyprland",
           status: "کاندید انتشار",
           isPreview: true,
@@ -102,24 +131,28 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
       ]
     : [
         {
+          icon: Monitor,
           name: "KDE Plasma",
           status: "Official",
           isPreview: false,
           fit: "Best for Windows switchers and power users who want full customization.",
         },
         {
+          icon: Layers,
           name: "GNOME",
           status: "Official",
           isPreview: false,
           fit: "Best for a clean, distraction-free Wayland workflow with touchpad gestures.",
         },
         {
+          icon: Feather,
           name: "XFCE",
           status: "Official",
           isPreview: false,
           fit: "Best for older laptops and low-RAM hardware needing responsive performance.",
         },
         {
+          icon: Terminal,
           name: "Hyprland",
           status: "Release Candidate",
           isPreview: true,
@@ -130,24 +163,28 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
   const ecosystem = isFa
     ? [
         {
+          icon: Package,
           name: "مخازن نرم‌افزاری و فلت‌هاب",
           desc: "مخازن Pacman (world و void) و آینه فلت‌هاب پارچ.",
           href: `/${locale}/repo`,
           external: false,
         },
         {
+          icon: Code2,
           name: "پرتال توسعه‌دهندگان",
           desc: "معماری بسته‌بندی، ساخت ISO و مستندات فنی.",
           href: "https://developer.parchlinux.com",
           external: true,
         },
         {
+          icon: BookOpen,
           name: "ویکی و صفحات راهنما (Man)",
           desc: "مستندات کاربری و راهنمای ابزارهای خط فرمان.",
           href: `https://wikinext.parchlinux.com/${locale}`,
           external: true,
         },
         {
+          icon: FolderGit2,
           name: "کد منبع (GitHub)",
           desc: "مخازن عمومی ابزارها و پروفایل‌های رسمی پارچ.",
           href: "https://github.com/parchlinux",
@@ -156,24 +193,28 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
       ]
     : [
         {
+          icon: Package,
           name: "Repositories & Flathub Mirror",
           desc: "Pacman repositories (world, void) and Flathub proxy mirror.",
           href: `/${locale}/repo`,
           external: false,
         },
         {
+          icon: Code2,
           name: "Developer Portal",
           desc: "Packaging, ISO generation, and architecture documentation.",
           href: "https://developer.parchlinux.com",
           external: true,
         },
         {
+          icon: BookOpen,
           name: "Wiki & Manual Pages",
           desc: "User guides, troubleshooting, and CLI documentation.",
           href: `https://wikinext.parchlinux.com/${locale}`,
           external: true,
         },
         {
+          icon: FolderGit2,
           name: "GitHub Organization",
           desc: "Public source code for Parch tools and ISO profiles.",
           href: "https://github.com/parchlinux",
@@ -194,15 +235,15 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
           <div className="lg:col-span-6 space-y-6">
             <Link
               href={`/${locale}/blog/pastor-0-4-0-release`}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-xs font-medium text-muted-foreground hover:border-primary/50 hover:text-foreground transition-colors"
+              className="inline-flex items-center gap-2.5 rounded-lg border border-border bg-card/80 px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground hover:border-primary/50 transition-colors"
             >
               <span className="h-2 w-2 rounded-full bg-[#40E0D0]" aria-hidden="true" />
               <span>
                 {isFa
-                  ? "انتشار جدید: پارچ‌استور ۰.۴.۰"
-                  : "New release: ParchStore 0.4.0"}
+                  ? "انتشار جدید: پارچ‌استور نسخه ۰.۴.۰ منتشر شد"
+                  : "New release: ParchStore 0.4.0 is out"}
               </span>
-              <ArrowIcon className="size-3.5" aria-hidden="true" />
+              <ArrowIcon className="size-3.5 text-parch" aria-hidden="true" />
             </Link>
 
             <h1
@@ -238,14 +279,14 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href={`/${locale}/download`}
-                className="inline-flex h-12 items-center gap-2.5 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition-opacity hover:opacity-90"
+                className="inline-flex h-12 items-center gap-2.5 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition-opacity hover:opacity-90"
               >
                 <Download className="size-4" aria-hidden="true" />
                 <span>{isFa ? "دانلود پارچ" : "Download Parch"}</span>
               </Link>
               <Link
                 href={`/${locale}/features`}
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-card/70 px-6 text-sm font-medium text-foreground transition-colors hover:border-primary/50"
+                className="inline-flex h-12 items-center gap-2 rounded-lg border border-border bg-card/70 px-6 text-sm font-medium text-foreground transition-colors hover:border-primary/50"
               >
                 <span>{isFa ? "آشنایی با پروژه" : "Explore the project"}</span>
                 <ArrowIcon className="size-4" aria-hidden="true" />
@@ -292,6 +333,64 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
       {/* 2. Interactive Desktop Showcase */}
       <DesktopShowcase locale={locale} />
 
+      {/* 2.5. Minimalist Vector Architecture Showcase */}
+      <section aria-labelledby="architecture-heading" className="space-y-6">
+        <div className="space-y-1.5 max-w-2xl">
+          <h2 id="architecture-heading" className="text-2xl sm:text-3xl font-bold tracking-tight">
+            {isFa ? "طراحی‌شده در لایه‌های زیرین" : "Engineered beneath the surface"}
+          </h2>
+          <p className="text-sm sm:text-base text-muted-foreground">
+            {isFa
+              ? "معماری تمیز برای بازیابی فوری سیستم، مدیریت یکپارچه بسته‌ها و هماهنگی با سخت‌افزار."
+              : "Clean system architecture for instant rollbacks, unified software delivery, and refined desktop ergonomics."}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="rounded-2xl border border-border bg-card/60 p-5 space-y-4">
+            <BtrfsSnapshotsVector />
+            <div className="space-y-1">
+              <h3 className="text-base font-semibold text-foreground">
+                {isFa ? "اسنپ‌شات لایه‌ای Btrfs" : "Layered Btrfs Snapshots"}
+              </h3>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                {isFa
+                  ? "ایجاد خودکار نقطه بازیابی پیش و پس از هر به‌روزرسانی."
+                  : "Automatic pre- and post-update restore points built into the boot flow."}
+              </p>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-border bg-card/60 p-5 space-y-4">
+            <ParchStoreVector />
+            <div className="space-y-1">
+              <h3 className="text-base font-semibold text-foreground">
+                {isFa ? "درگاه یکپارچه ParchStore" : "Unified ParchStore"}
+              </h3>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                {isFa
+                  ? "دسترسی به Arch، AUR، Flathub و بسته‌های .deb در یک محیط واحد."
+                  : "Arch repos, AUR, Flathub, and .deb packages unified in one interface."}
+              </p>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-border bg-card/60 p-5 space-y-4">
+            <DesktopHardwareVector />
+            <div className="space-y-1">
+              <h3 className="text-base font-semibold text-foreground">
+                {isFa ? "هماهنگی دسکتاپ و سخت‌افزار" : "Tuned Desktop & Hardware"}
+              </h3>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                {isFa
+                  ? "پشتیبانی از Wayland، مدیریت کرنل و اجرای روان روی سخت‌افزارهای متنوع."
+                  : "Wayland-ready desktops with 1-click kernel switching for modern and legacy PCs."}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 3. Asymmetric Editorial Section: What makes Parch different */}
       <section aria-labelledby="diff-heading" className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
@@ -317,21 +416,29 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
         </div>
 
         <div className="lg:col-span-7 divide-y divide-border border-t border-b border-border">
-          {pillars.map((item) => (
-            <div key={item.num} className="py-6 flex gap-5 sm:gap-7 items-start">
-              <span className="text-xs font-mono font-bold text-parch pt-1 shrink-0">
-                {item.num}
-              </span>
-              <div className="space-y-1.5">
-                <h3 className="text-base sm:text-lg font-semibold text-foreground">
-                  {item.title}
-                </h3>
-                <p className={`text-sm text-muted-foreground ${isFa ? "leading-[1.75]" : "leading-relaxed"}`}>
-                  {item.body}
-                </p>
+          {pillars.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.num} className="py-6 flex gap-4 sm:gap-5 items-start">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-parch mt-0.5">
+                  <Icon className="size-5" aria-hidden="true" />
+                </div>
+                <div className="space-y-1.5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-xs font-mono font-semibold text-parch">
+                      {item.num}
+                    </span>
+                    <h3 className="text-base sm:text-lg font-semibold text-foreground">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className={`text-sm text-muted-foreground ${isFa ? "leading-[1.75]" : "leading-relaxed"}`}>
+                    {item.body}
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -358,123 +465,146 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {editions.map((ed) => (
-            <Link
-              key={ed.name}
-              href={`/${locale}/download`}
-              className="group rounded-xl border border-border bg-card/70 p-5 transition-colors hover:border-primary/50 flex flex-col justify-between gap-3"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="text-lg font-semibold text-foreground group-hover:text-parch transition-colors">
-                  {ed.name}
-                </h3>
-                <span
-                  className={`text-xs font-medium px-2.5 py-0.5 rounded-full border ${
-                    ed.isPreview
-                      ? "border-[var(--earth)]/40 text-[var(--earth)]"
-                      : "border-primary/30 text-parch"
-                  }`}
-                >
-                  {ed.status}
-                </span>
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">{ed.fit}</p>
-            </Link>
-          ))}
+          {editions.map((ed) => {
+            const Icon = ed.icon;
+            return (
+              <Link
+                key={ed.name}
+                href={`/${locale}/download`}
+                className="group rounded-xl border border-border bg-card/70 p-5 transition-colors hover:border-primary/50 flex flex-col justify-between gap-3"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <Icon className="size-4 text-parch shrink-0" aria-hidden="true" />
+                    <h3 className="text-lg font-semibold text-foreground group-hover:text-parch transition-colors">
+                      {ed.name}
+                    </h3>
+                  </div>
+                  <span
+                    className={`text-xs font-medium px-2.5 py-0.5 rounded-md border ${
+                      ed.isPreview
+                        ? "border-[var(--earth)]/40 text-[var(--earth)]"
+                        : "border-primary/30 text-parch"
+                    }`}
+                  >
+                    {ed.status}
+                  </span>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">{ed.fit}</p>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
-      {/* 5. Asymmetric Split: Ecosystem + Latest Updates */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        <div className="lg:col-span-6 space-y-5">
-          <div className="space-y-1.5">
-            <h2 className="text-2xl font-bold tracking-tight">
-              {isFa ? "اکوسیستم پارچ" : "Ecosystem"}
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              {isFa
-                ? "مستندات، مخازن رسمی و منابع توسعه‌دهندگان."
-                : "Official documentation, repositories, and developer resources."}
-            </p>
-          </div>
-
-          <div className="divide-y divide-border rounded-xl border border-border bg-card/70">
-            {ecosystem.map((item) =>
-              item.external ? (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-start justify-between gap-4 p-4 transition-colors hover:bg-muted/40"
-                >
-                  <div className="space-y-1">
-                    <h3 className="text-sm font-semibold text-foreground group-hover:text-parch transition-colors">
-                      {item.name}
-                    </h3>
-                    <p className="text-xs text-muted-foreground">{item.desc}</p>
-                  </div>
-                  <ArrowUpRight className="size-4 shrink-0 text-muted-foreground mt-0.5" aria-hidden="true" />
-                </a>
-              ) : (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="group flex items-start justify-between gap-4 p-4 transition-colors hover:bg-muted/40"
-                >
-                  <div className="space-y-1">
-                    <h3 className="text-sm font-semibold text-foreground group-hover:text-parch transition-colors">
-                      {item.name}
-                    </h3>
-                    <p className="text-xs text-muted-foreground">{item.desc}</p>
-                  </div>
-                  <ArrowIcon className="size-4 shrink-0 text-muted-foreground mt-0.5" aria-hidden="true" />
-                </Link>
-              )
-            )}
-          </div>
+      {/* 5. Ecosystem */}
+      <section aria-labelledby="ecosystem-heading" className="space-y-6">
+        <div className="space-y-1.5 max-w-2xl">
+          <h2 id="ecosystem-heading" className="text-2xl sm:text-3xl font-bold tracking-tight">
+            {isFa ? "اکوسیستم پارچ" : "Ecosystem"}
+          </h2>
+          <p className="text-sm sm:text-base text-muted-foreground">
+            {isFa
+              ? "مستندات، مخازن رسمی و منابع توسعه‌دهندگان."
+              : "Official documentation, repositories, and developer resources."}
+          </p>
         </div>
 
-        <div className="lg:col-span-6 space-y-5">
-          <div className="flex items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <h2 className="text-2xl font-bold tracking-tight">
-                {isFa ? "آخرین نوشته‌ها" : "Latest updates"}
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                {isFa ? "اخبار انتشارها و گزارش‌های توسعه." : "Release notes and engineering updates."}
-              </p>
-            </div>
-            <Link
-              href={`/${locale}/blog`}
-              className="inline-flex items-center gap-1 text-sm font-medium text-parch hover:underline shrink-0"
-            >
-              <span>{isFa ? "بلاگ" : "All posts"}</span>
-              <ArrowIcon className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="divide-y divide-border rounded-xl border border-border bg-card/70">
-            {posts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/${locale}/blog/${post.slug}`}
-                className="group block p-4 transition-colors hover:bg-muted/40 space-y-1"
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {ecosystem.map((item) => {
+            const Icon = item.icon;
+            return item.external ? (
+              <a
+                key={item.name}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-xl border border-border bg-card/70 p-5 transition-colors hover:border-primary/50 flex flex-col justify-between gap-4"
               >
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-sm font-semibold text-foreground group-hover:text-parch transition-colors line-clamp-1">
-                    {post.title}
+                <div className="flex items-center justify-between gap-2">
+                  <Icon className="size-5 text-parch shrink-0" aria-hidden="true" />
+                  <ArrowUpRight className="size-4 text-muted-foreground shrink-0" aria-hidden="true" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-base font-semibold text-foreground group-hover:text-parch transition-colors">
+                    {item.name}
                   </h3>
-                  <span className="text-xs text-muted-foreground shrink-0">
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                </div>
+              </a>
+            ) : (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="group rounded-xl border border-border bg-card/70 p-5 transition-colors hover:border-primary/50 flex flex-col justify-between gap-4"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <Icon className="size-5 text-parch shrink-0" aria-hidden="true" />
+                  <ArrowIcon className="size-4 text-muted-foreground shrink-0" aria-hidden="true" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-base font-semibold text-foreground group-hover:text-parch transition-colors">
+                    {item.name}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 6. Announcements & Latest Updates (Prominent 3-column editorial strip) */}
+      <section aria-labelledby="updates-heading" className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-1.5">
+            <h2 id="updates-heading" className="text-2xl sm:text-3xl font-bold tracking-tight">
+              {isFa ? "اطلاعیه‌ها و آخرین انتشارها" : "Announcements & Releases"}
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground">
+              {isFa
+                ? "گزارش‌های توسعه، یادداشت‌های انتشار و تازه‌های پروژه پارچ."
+                : "Release notes, engineering updates, and project dispatches."}
+            </p>
+          </div>
+          <Link
+            href={`/${locale}/blog`}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-parch hover:underline shrink-0"
+          >
+            <span>{isFa ? "مشاهده همه اطلاعیه‌ها" : "All announcements"}</span>
+            <ArrowIcon className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {posts.map((post) => (
+            <Link
+              key={post.slug}
+              href={`/${locale}/blog/${post.slug}`}
+              className="group rounded-2xl border border-border bg-card/80 p-6 transition-colors hover:border-primary/50 flex flex-col justify-between gap-5"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-3 text-xs">
+                  <span className="rounded-md border border-primary/25 bg-primary/10 px-2.5 py-0.5 font-semibold text-parch">
+                    {post.category}
+                  </span>
+                  <span className="font-mono text-muted-foreground">
                     {post.date.slice(0, 10)}
                   </span>
                 </div>
-                <p className="text-xs text-muted-foreground line-clamp-1">
+                <h3 className="text-lg font-bold text-foreground group-hover:text-parch transition-colors leading-snug">
+                  {post.title}
+                </h3>
+                <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
                   {post.description}
                 </p>
-              </Link>
-            ))}
-          </div>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground group-hover:text-parch transition-colors">
+                <span>{isFa ? "مطالعه اطلاعیه" : "Read announcement"}</span>
+                <ArrowIcon className="size-4" aria-hidden="true" />
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -500,7 +630,7 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
               href="https://forum.parchlinux.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center rounded-full border border-border bg-background px-4 text-sm font-medium transition-colors hover:border-primary/50"
+              className="inline-flex h-10 items-center rounded-lg border border-border bg-background px-4 text-sm font-medium transition-colors hover:border-primary/50"
             >
               {isFa ? "انجمن" : "Forum"}
             </a>
@@ -508,13 +638,13 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
               href="https://feedback.parchlinux.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center rounded-full border border-border bg-background px-4 text-sm font-medium transition-colors hover:border-primary/50"
+              className="inline-flex h-10 items-center rounded-lg border border-border bg-background px-4 text-sm font-medium transition-colors hover:border-primary/50"
             >
               {isFa ? "بازخوردها" : "Feedback"}
             </a>
             <Link
               href={`/${locale}/contributors`}
-              className="inline-flex h-10 items-center rounded-full border border-border bg-background px-4 text-sm font-medium transition-colors hover:border-primary/50"
+              className="inline-flex h-10 items-center rounded-lg border border-border bg-background px-4 text-sm font-medium transition-colors hover:border-primary/50"
             >
               {isFa ? "مشارکت‌کنندگان" : "Contributors"}
             </Link>
@@ -522,7 +652,7 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
               href="https://daramet.com/parchlinux"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              className="inline-flex h-10 items-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
             >
               {isFa ? "حمایت مالی" : "Donate"}
             </a>
@@ -530,19 +660,40 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
         </div>
 
         {sponsors.length > 0 && (
-          <div className="border-t border-border/60 pt-4 flex flex-wrap items-center gap-6 text-xs text-muted-foreground">
-            <span>{isFa ? "حامیان زیرساخت:" : "Infrastructure sponsors:"}</span>
-            {sponsors.map((sponsor) => (
-              <a
-                key={sponsor.id}
-                href={sponsor.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-foreground hover:text-parch transition-colors"
-              >
-                {sponsor.name}
-              </a>
-            ))}
+          <div className="border-t border-border/60 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                {isFa ? "حامیان زیرساخت" : "Infrastructure Sponsors"}
+              </span>
+              <div className="flex flex-wrap items-center gap-3">
+                {sponsors.map((sponsor) => (
+                  <a
+                    key={sponsor.id}
+                    href={sponsor.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 rounded-xl border border-border bg-background/80 px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/50"
+                  >
+                    <Image
+                      src={sponsor.logo}
+                      alt=""
+                      aria-hidden="true"
+                      width={24}
+                      height={24}
+                      className="size-6 object-contain"
+                    />
+                    <span>{sponsor.name}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <a
+              href="mailto:contact@parchlinux.com"
+              className="text-xs font-medium text-parch hover:underline shrink-0"
+            >
+              {isFa ? "حمایت از پروژه (اسپانسرینگ) ←" : "Become a sponsor ->"}
+            </a>
           </div>
         )}
       </section>

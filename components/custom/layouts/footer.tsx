@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { ArrowUpRight, LaptopMinimal, Linkedin, Moon, Sun } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "@/components/theme-provider";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -218,21 +219,42 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="w-full mt-auto border-t border-border/60 pt-10 md:pb-8 pb-6">
-      <div className="container mx-auto max-w-6xl px-4 sm:px-6 flex flex-col md:flex-row justify-between gap-6">
+    <footer className="w-full mt-auto border-t border-border/70 bg-card/40 pt-12 md:pb-10 pb-6">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 flex flex-col md:flex-row justify-between gap-8">
         <FooterSect className="w-full">
           <FooterContent className="lg:flex flex-wrap justify-between gap-8 w-full">
-            <FooterColumn className="lg:order-first order-last flex flex-col sm:items-start items-center gap-2 sm:m-0 mx-auto col-span-2">
+            <FooterColumn className="lg:order-first order-last flex flex-col sm:items-start items-center gap-3 sm:m-0 mx-auto col-span-2">
+              <Link href={`/${locale}`} className="inline-flex items-center gap-2.5">
+                <Image
+                  src="/logo-white.svg"
+                  width={22}
+                  height={22}
+                  alt=""
+                  aria-hidden="true"
+                  className="hidden dark:block"
+                />
+                <Image
+                  src="/logo-dark.svg"
+                  width={22}
+                  height={22}
+                  alt=""
+                  aria-hidden="true"
+                  className="block dark:hidden"
+                />
+                <span className="text-sm font-semibold tracking-tight text-foreground">
+                  Parch GNU/Linux
+                </span>
+              </Link>
               <div className="flex items-center gap-1">
                 <h3 className="text-xs">
                   <Link
                     href="mailto:contact@parchlinux.com"
-                    className="underline"
+                    className="text-muted-foreground hover:text-parch underline underline-offset-4"
                   >
                     contact@parchlinux.com
                   </Link>
                 </h3>
-                <ArrowUpRight size={16} aria-hidden="true" />
+                <ArrowUpRight size={14} className="text-muted-foreground" aria-hidden="true" />
               </div>
               <div className="flex flex-wrap justify-center sm:justify-start md:gap-4 gap-3 mt-2">
                 {socials.map((social) => (
@@ -279,7 +301,7 @@ export default function Footer() {
             <FooterColumn className="sm:order-last order-first flex flex-col items-center sm:items-start gap-2 lg:w-fit w-full max-w-74 mx-auto sm:mx-0 sm:col-span-1 col-span-2">
               <Select onValueChange={changeLanguage} defaultValue={locale}>
                 <SelectTrigger
-                  className="w-full rounded-full"
+                  className="w-full rounded-lg"
                   dir="auto"
                   aria-label={t("languageSelect.placeholder")}
                 >
@@ -302,8 +324,8 @@ export default function Footer() {
                   aria-label={locale === "fa" ? "تم سیستم" : "System theme"}
                   aria-pressed={mounted && theme === "system"}
                   className={cn(
-                    "rounded-s-full border-e-0",
-                    mounted && theme === "system" && "bg-foreground! text-background!"
+                    "rounded-s-lg border-e-0",
+                    mounted && theme === "system" && "bg-primary! text-primary-foreground! border-primary!"
                   )}
                   onClick={() => setTheme("system")}
                 >
@@ -316,7 +338,7 @@ export default function Footer() {
                   aria-pressed={mounted && theme === "light"}
                   className={cn(
                     "border-x-0",
-                    mounted && theme === "light" && "bg-foreground! text-background!"
+                    mounted && theme === "light" && "bg-primary! text-primary-foreground! border-primary!"
                   )}
                   onClick={() => setTheme("light")}
                 >
@@ -328,8 +350,8 @@ export default function Footer() {
                   aria-label={locale === "fa" ? "تم تیره" : "Dark theme"}
                   aria-pressed={mounted && theme === "dark"}
                   className={cn(
-                    "rounded-e-full",
-                    mounted && theme === "dark" && "bg-foreground! text-background!"
+                    "rounded-e-lg",
+                    mounted && theme === "dark" && "bg-primary! text-primary-foreground! border-primary!"
                   )}
                   onClick={() => setTheme("dark")}
                 >

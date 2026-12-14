@@ -1,7 +1,7 @@
 "use client";
 
 import { BlogPostMeta } from "@/lib/blog";
-import { ArrowUpRight, Clock3, Rss, Search, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, Bookmark, Clock3, Rss, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { getBlogCopy } from "./blog-copy";
@@ -91,8 +91,8 @@ export default function BlogExplorer({
           <div className="grid min-h-107.5 grid-cols-1 lg:grid-cols-12">
             <div className="relative z-10 flex flex-col gap-12 p-6 sm:p-9 lg:col-span-7 lg:p-12">
               <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-foreground">
-                  <Sparkles className="h-3.5 w-3.5 text-primary" />
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-primary/25 bg-primary/10 px-2.5 py-1 text-foreground">
+                  <Bookmark className="h-3.5 w-3.5 text-parch" aria-hidden="true" />
                   {copy.featured}
                 </span>
                 <span>{featured.category}</span>

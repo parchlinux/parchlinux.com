@@ -23,7 +23,7 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 16);
+      setIsScrolled(window.scrollY > 24);
     };
 
     handleScroll();
@@ -42,31 +42,41 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 z-50 w-full transition-colors duration-200 ${
+      className={`fixed top-0 z-50 w-full transition-all duration-200 ${
         isScrolled
-          ? "border-b border-border/70 bg-background/95 backdrop-blur-sm"
-          : "bg-background/80 backdrop-blur-sm border-b border-transparent"
+          ? "border-b border-border/70 bg-background/90 backdrop-blur-md shadow-xs"
+          : "border-b border-transparent bg-background/70 backdrop-blur-xs"
       }`}
     >
       <div className="container mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href={`/${locale}`} className="flex items-center gap-2.5 shrink-0">
+        <Link
+          href={`/${locale}`}
+          aria-label={t("brandName")}
+          className="flex items-center gap-2.5 shrink-0"
+        >
           <Image
             src="/logo-white.svg"
-            width={26}
-            height={26}
+            width={28}
+            height={28}
             alt=""
             aria-hidden="true"
-            className="hidden dark:block"
+            className="hidden dark:block shrink-0"
           />
           <Image
             src="/logo-dark.svg"
-            width={26}
-            height={26}
+            width={28}
+            height={28}
             alt=""
             aria-hidden="true"
-            className="block dark:hidden"
+            className="block dark:hidden shrink-0"
           />
-          <span className="text-base font-semibold tracking-tight">{t("brandName")}</span>
+          <span
+            className={`overflow-hidden whitespace-nowrap text-base font-semibold tracking-tight transition-all duration-200 ${
+              isScrolled ? "max-w-0 opacity-0" : "max-w-48 opacity-100"
+            }`}
+          >
+            {t("brandName")}
+          </span>
         </Link>
 
         <nav
@@ -100,7 +110,7 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <Link
               href={`/${locale}/download`}
-              className="inline-flex h-10 items-center rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              className="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
             >
               {t("download")}
             </Link>
@@ -109,7 +119,7 @@ export default function Header() {
               size="icon"
               onClick={toggleSidebar}
               aria-label={isFa ? "باز کردن منو" : "Open navigation menu"}
-              className="size-11 rounded-xl transition-colors hover:bg-muted"
+              className="size-11 rounded-lg transition-colors hover:bg-muted"
             >
               <Menu className="size-5" aria-hidden="true" />
             </Button>
@@ -119,7 +129,7 @@ export default function Header() {
             <Link
               href={switchHref}
               aria-label={isFa ? "Switch to English" : "تغییر زبان به فارسی"}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground hover:border-foreground/40"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground hover:border-foreground/40"
             >
               <Globe className="size-3.5" aria-hidden="true" />
               <span>{isFa ? "EN" : "فا"}</span>
@@ -127,7 +137,7 @@ export default function Header() {
 
             <Link
               href={`/${locale}/download`}
-              className="inline-flex h-9 items-center rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              className="inline-flex h-9 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
             >
               {t("download")}
             </Link>

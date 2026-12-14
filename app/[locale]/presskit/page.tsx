@@ -16,7 +16,6 @@ import {
   XCircle,
   Type,
   Palette,
-  Sparkles,
   ExternalLink,
 } from "lucide-react";
 
@@ -158,10 +157,10 @@ export default function PresskitPage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* Story & Philosophy Card */}
-      <section className="rounded-2xl border border-border/70 bg-card/80 p-6 sm:p-8 backdrop-blur-md">
+      <section className="rounded-2xl border border-border/70 bg-card/80 p-6 sm:p-8">
         <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 text-primary font-semibold text-sm">
-            <Sparkles size={16} />
+          <div className="inline-flex items-center gap-2 text-parch font-semibold text-sm">
+            <Palette size={16} aria-hidden="true" />
             <span>{t("aboutSection.title")}</span>
           </div>
           <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
@@ -314,8 +313,8 @@ export default function PresskitPage({ params }: PageProps<"/[locale]">) {
       {/* Bottom Callout Banner */}
       <section className="rounded-2xl border border-primary/20 bg-primary/5 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center md:text-start">
-          <div className="inline-flex items-center gap-2 text-primary font-semibold text-sm">
-            <Sparkles size={16} />
+          <div className="inline-flex items-center gap-2 text-parch font-semibold text-sm">
+            <Palette size={16} aria-hidden="true" />
             <span>{t("bottomCallout.title")}</span>
           </div>
           <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">

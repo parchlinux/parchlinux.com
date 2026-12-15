@@ -1,4 +1,5 @@
 import DownloadCard from "@/components/custom/download/download-card";
+import EditionPicker from "@/components/custom/main/edition-picker";
 import downloads from "@/data/download";
 import { routing } from "@/i18n/routing";
 import { Locale } from "next-intl";
@@ -19,10 +20,6 @@ import {
   ChevronDown,
   ArrowRight,
   ArrowLeft,
-  Monitor,
-  Layers,
-  Feather,
-  Terminal,
 } from "lucide-react";
 
 export const dynamic = "force-static";
@@ -104,20 +101,6 @@ export default function Download({ params }: PageProps<"/[locale]">) {
     };
   });
 
-  const editionGuide = isFa
-    ? [
-        { icon: Monitor, label: "تازه‌واردها و مهاجرت از ویندوز", edition: "KDE Plasma", detail: "چیدمان آشنا، بیشترین امکانات و شخصی‌سازی کامل" },
-        { icon: Layers, label: "تجربه مینیمال و مدرن Wayland", edition: "GNOME", detail: "محیط متمرکز با میانبرهای کیبورد و تاچ‌پد" },
-        { icon: Feather, label: "سخت‌افزارهای قدیمی یا رم کم", edition: "XFCE", detail: "سبک، سریع و پایدار روی سیستم‌های با ۲ تا ۴ گیگابایت رم" },
-        { icon: Terminal, label: "کاربران حرفه‌ای و کاشی‌کار", edition: "Hyprland (RC)", detail: "کامپوزیتور سریع Wayland (کاندید انتشار)" },
-      ]
-    : [
-        { icon: Monitor, label: "Windows switchers & power users", edition: "KDE Plasma", detail: "Familiar layout, rich settings, and full customization" },
-        { icon: Layers, label: "Clean, distraction-free Wayland", edition: "GNOME", detail: "Focused workspace with smooth touchpad gestures" },
-        { icon: Feather, label: "Older laptops or low-RAM PCs", edition: "XFCE", detail: "Lightweight desktop that stays snappy on 2-4 GB RAM" },
-        { icon: Terminal, label: "Tiling Wayland enthusiasts", edition: "Hyprland (RC)", detail: "Keyboard-driven dynamic tiling compositor (Release Candidate)" },
-      ];
-
   const requirements = [
     { icon: Cpu, text: t("requirements.cpu") },
     { icon: MemoryStick, text: t("requirements.ram") },
@@ -148,39 +131,11 @@ export default function Download({ params }: PageProps<"/[locale]">) {
         </p>
       </section>
 
-      {/* Edition Chooser Helper */}
-      <section aria-labelledby="edition-guide-heading" className="rounded-2xl border border-border bg-card/70 p-5 sm:p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h2 id="edition-guide-heading" className="text-base sm:text-lg font-bold text-foreground">
-            {isFa ? "کدام نسخه برای شما مناسب‌تر است؟" : "Which edition should I pick?"}
-          </h2>
-          <Link
-            href={`/${locale}/install`}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-parch hover:underline"
-          >
-            <span>{isFa ? "مطالعه راهنمای نصب" : "Read the install guide"}</span>
-            <ArrowIcon className="size-3.5" aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {editionGuide.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div key={item.edition} className="rounded-xl border border-border bg-background/70 p-4 space-y-1.5">
-                <div className="flex items-center gap-2 text-parch">
-                  <Icon className="size-4 shrink-0" aria-hidden="true" />
-                  <p className="text-xs font-semibold">{item.edition}</p>
-                </div>
-                <p className="text-xs font-medium text-foreground">{item.label}</p>
-                <p className="text-xs text-muted-foreground leading-relaxed">{item.detail}</p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      {/* 10-Second Interactive Edition Picker */}
+      <EditionPicker locale={locale} onDownloadPage />
 
       {/* Editions Grid */}
-      <section aria-label={isFa ? "نسخه‌های قابل دانلود" : "Downloadable editions"}>
+      <section id="all-editions" className="scroll-mt-24" aria-label={isFa ? "نسخه‌های قابل دانلود" : "Downloadable editions"}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {translatedDownloads.map((download) => (
             <DownloadCard

@@ -113,11 +113,6 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
       aria-labelledby="showcase-heading"
       className="relative overflow-hidden rounded-2xl border border-border bg-card/80 p-5 sm:p-8 lg:p-10"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-28 end-1/4 h-72 w-72 rounded-full bg-[#40E0D0]/10 blur-3xl"
-      />
-
       <div className="relative flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
         <div className="space-y-1.5 max-w-xl">
           <h2 id="showcase-heading" className="text-2xl sm:text-3xl font-bold tracking-tight">

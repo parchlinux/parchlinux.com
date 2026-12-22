@@ -38,6 +38,7 @@ export default function Header() {
     { href: `/${locale}/install`, label: isFa ? "مستندات" : "Documentation", external: false },
     { href: "https://forum.parchlinux.com/", label: isFa ? "انجمن" : "Community", external: true },
     { href: `/${locale}/blog`, label: t("blog"), external: false },
+    { href: `/${locale}/team`, label: isFa ? "تیم" : "Team", external: false },
   ];
 
   return (

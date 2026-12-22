@@ -7,6 +7,7 @@ import {
   Layers,
   MessagesSquare,
   Newspaper,
+  Users,
   ArrowUpRight,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -68,6 +69,12 @@ export function AppSidebar() {
       title: t("blog"),
       url: `/${locale}/blog`,
       icon: Newspaper,
+      out: false,
+    },
+    {
+      title: isFa ? "تیم" : "Team",
+      url: `/${locale}/team`,
+      icon: Users,
       out: false,
     },
   ];

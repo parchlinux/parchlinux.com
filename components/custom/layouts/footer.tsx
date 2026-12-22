@@ -208,14 +208,6 @@ export default function Footer() {
         },
       ],
     },
-    {
-      titleKey: "team",
-      items: [
-        { labelKey: "technical", href: "/team", internal: true },
-        { labelKey: "design", href: "/team", internal: true },
-        { labelKey: "web", href: "/team", internal: true },
-      ],
-    },
   ] as const;
 
   return (

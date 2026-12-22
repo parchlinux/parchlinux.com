@@ -49,6 +49,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Parch GNU/Linux",
       locale: isFa ? "fa_IR" : "en_US",
       type: "website",
+      images: [
+        {
+          url: "https://parchlinux.com/images/sitep1.webp",
+          width: 2420,
+          height: 1353,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["https://parchlinux.com/images/sitep1.webp"],
     },
   };
 }

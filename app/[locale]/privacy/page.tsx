@@ -37,6 +37,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         "x-default": "https://parchlinux.com/en/privacy",
       },
     },
+    openGraph: {
+      title,
+      description,
+      url: `https://parchlinux.com/${locale}/privacy`,
+      siteName: "Parch GNU/Linux",
+      locale: isFa ? "fa_IR" : "en_US",
+      type: "website",
+      images: [
+        {
+          url: "https://parchlinux.com/images/sitep1.webp",
+          width: 2420,
+          height: 1353,
+          alt: isFa ? "پارچ گنو/لینوکس" : "Parch GNU/Linux",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["https://parchlinux.com/images/sitep1.webp"],
+    },
   };
 }
 

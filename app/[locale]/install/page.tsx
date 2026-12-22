@@ -68,8 +68,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: "https://parchlinux.com/images/sitep1.webp",
-          width: 1200,
-          height: 675,
+          width: 2420,
+          height: 1353,
           alt: isFa ? "آموزش نصب پارچ لینوکس" : "Parch Linux Installation Guide",
         },
       ],

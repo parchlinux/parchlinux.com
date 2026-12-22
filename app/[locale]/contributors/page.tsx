@@ -51,6 +51,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Parch GNU/Linux",
       locale: isFa ? "fa_IR" : "en_US",
       type: "website",
+      images: [
+        {
+          url: "https://parchlinux.com/images/sitep1.webp",
+          width: 2420,
+          height: 1353,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["https://parchlinux.com/images/sitep1.webp"],
     },
   };
 }
@@ -164,7 +178,7 @@ export default function Contributors({ params }: PageProps<"/[locale]">) {
 
           <Button asChild variant="outline" size="lg" className="rounded-xl">
             <Link
-              href={`/${locale}/community-guidelines`}
+              href={`/${locale}/guidelines`}
               className="flex items-center gap-2"
             >
               <BookOpen size={16} />

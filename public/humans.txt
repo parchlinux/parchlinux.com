@@ -6,7 +6,7 @@ GitHub: https://github.com/parchlinux
 Forum: https://forum.parchlinux.com
 
 Founders: Sohrab Behdani, Parsa
-Team Leader: Erfan Arabi
+Team Leader: AliReza AsadolahiFard
 Maintainers & Contributors: See https://parchlinux.com/en/team and https://parchlinux.com/en/contributors
 
 /* SITE */

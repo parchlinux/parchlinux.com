@@ -106,8 +106,8 @@ export default function PresskitPage({ params }: PageProps<"/[locale]">) {
     },
   ];
 
-  const dos = [0, 1, 2, 3].map((i) => t(`rulesSection.dos.${i}` as any));
-  const donts = [0, 1, 2, 3].map((i) => t(`rulesSection.donts.${i}` as any));
+  const dos = ([0, 1, 2, 3] as const).map((i) => t(`rulesSection.dos.${i}`));
+  const donts = ([0, 1, 2, 3] as const).map((i) => t(`rulesSection.donts.${i}`));
 
   return (
     <div className="container mx-auto max-w-7xl lg:px-4 md:px-8 sm:px-6 px-4 py-4 sm:py-8 space-y-12 sm:space-y-14">

@@ -5,8 +5,5 @@ export const routing = defineRouting({
   defaultLocale: "en",
   pathnames: {
     "/": "/",
-    "/pathnames": {
-      fa: "/pfadnamen",
-    },
   },
 });

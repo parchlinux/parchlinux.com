@@ -116,7 +116,7 @@ declare const messages: {
     "size": "Size",
     "buildDate": "Build date",
     "titles": {
-      "kde": "Parch with KDE Desktop",
+      "kde": "Parch with Plasma Desktop",
       "gnome": "Parch with GNOME Desktop",
       "xfce": "Parch with XFCE Desktop",
       "hyprland": "Parch with Hyprland (Release Candidate)",
@@ -152,7 +152,7 @@ declare const messages: {
       "step2Title": "Create Bootable USB",
       "step2Desc": "Flash the image to a USB drive using Ventoy, Balena Etcher, or Rufus.",
       "step3Title": "Boot and Install",
-      "step3Desc": "Boot your computer from the USB and follow the Calamares installer."
+      "step3Desc": "Boot your computer from the USB and follow the Parch Installer."
     },
     "community": {
       "title": "Need Help or Have Feedback?",
@@ -203,6 +203,16 @@ declare const messages: {
     "badge": "Core Community",
     "title": "Meet the Parch Team",
     "subtitle": "The passionate developers, designers, packagers, and maintainers crafting an open and accessible Linux experience.",
+    "sections": {
+      "core": {
+        "title": "Core Team",
+        "subtitle": "Core maintainers guiding the direction and releases of Parch GNU/Linux."
+      },
+      "other": {
+        "title": "Other",
+        "subtitle": "Developers, designers, and contributors helping build and grow Parch."
+      }
+    },
     "contributorsNote": "There are many more people who have contributed to Parch GNU/Linux. A full list of contributors can be <link>found here</link>.",
     "community": {
       "title": "Built with the Community",
@@ -472,9 +482,9 @@ declare const messages: {
       "base": "Base",
       "baseValue": "Arch Linux, rolling",
       "desktops": "Desktops",
-      "desktopsValue": "Plasma 6, GNOME, XFCE",
+      "desktopsValue": "Plasma 6, GNOME, XFCE, Hyprland (RC)",
       "installer": "Installer",
-      "installerValue": "Parch Next (Calamares)",
+      "installerValue": "Parch Installer (GTK4 / Rust)",
       "filesystem": "Filesystem",
       "filesystemValue": "Btrfs with snapshots",
       "software": "Software",
@@ -511,9 +521,9 @@ declare const messages: {
         "desc": "Install the zen, hardened, LTS or mainline kernel and switch between them. It updates GRUB or systemd-boot on its own, so there is no bootloader file to edit by hand."
       },
       "installer": {
-        "name": "Parch Next",
-        "meta": "Installer",
-        "desc": "A reworked Calamares installer that sets up the Btrfs subvolumes and the snapshot hooks for you."
+        "name": "Parch Installer",
+        "meta": "Rust, GTK4 & libadwaita",
+        "desc": "Parch's native graphical installer built with Rust, GTK4, and libadwaita. Supports wiping a disk, installing alongside another OS, refreshing an existing system, or manual partitioning, with automatic NVIDIA/Nouveau driver handling and GRUB or rEFInd bootloaders."
       },
       "mirrorman": {
         "name": "MirrorMan",
@@ -524,16 +534,6 @@ declare const messages: {
         "name": "GameHub",
         "meta": "Gaming",
         "desc": "Sets up Steam, Heroic, Lutris, Proton and the Wine dependencies in one place, along with GPU tweaks and overlays."
-      },
-      "togo": {
-        "name": "Parch To Go",
-        "meta": "Portable install",
-        "desc": "Turns a USB stick or an external SSD into a full Parch install that keeps your files and settings. It boots on UEFI and legacy BIOS machines, with GNOME, KDE or XFCE."
-      },
-      "totp": {
-        "name": "Login 2FA",
-        "meta": "PAM",
-        "desc": "One-time codes (TOTP) at the desktop login, checked on your own machine through PAM."
       }
     },
     "upcoming": {
@@ -572,9 +572,32 @@ declare const messages: {
         "telemetry": "No telemetry, fully open source"
       }
     },
+    "latestTech": {
+      "title": "Using Latest Technologies",
+      "subtitle": "Parch is rolling-release and bleeding-edge, built around modern Linux technologies like zram, Btrfs, and rEFInd.",
+      "note": "Always up to date with the latest stable Linux kernels, graphics stacks, and desktop releases.",
+      "items": {
+        "rolling": {
+          "title": "Rolling & Bleeding-Edge",
+          "desc": "Continuous updates straight from the Arch ecosystem—no major version upgrades or reinstalling every year."
+        },
+        "btrfs": {
+          "title": "Btrfs",
+          "desc": "Modern copy-on-write filesystem with subvolumes, compression, and fast pre/post-update snapshot rollbacks."
+        },
+        "zram": {
+          "title": "zram",
+          "desc": "Compressed in-RAM swap enabled out of the box for smoother multitasking and better responsiveness, especially on lower-RAM systems."
+        },
+        "refind": {
+          "title": "rEFInd",
+          "desc": "Modern UEFI boot manager supported by Parch Installer alongside GRUB, giving you a clean visual boot experience."
+        }
+      }
+    },
     "closing": {
       "title": "Try Parch",
-      "subtitle": "Plasma 6, GNOME or XFCE. Free, open source and built by its community."
+      "subtitle": "Plasma 6, GNOME, XFCE or Hyprland. Free, open source and built by its community."
     }
   }
 };

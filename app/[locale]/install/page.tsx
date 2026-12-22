@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : "Complete Installation Guide | Parch GNU/Linux";
   const description = isFa
     ? "راهنمای کامل و گام‌به‌گام نصب پارچ لینوکس بر اساس ویکی رسمی: ساخت فلش بوتیبل، گزینه‌های منوی بوت، محیط زنده، کالامارس، پارتیشن‌بندی و اقدامات پس از نصب."
-    : "Complete step-by-step Parch Linux installation guide based on the official Wiki: USB preparation, boot options, live session, Calamares, partitioning, and post-install setup.";
+    : "Complete step-by-step Parch Linux installation guide based on the official Wiki: USB preparation, boot options, live session, Parch Installer, partitioning, and post-install setup.";
 
   return {
     title,
@@ -175,7 +175,7 @@ export default function InstallPage({ params }: Props) {
         <p className="text-base text-muted-foreground leading-relaxed">
           {isFa
             ? "از آماده‌سازی فلش بوتیبل و انتخاب گزینه راه‌اندازی تا پارتیشن‌بندی در کالامارس و اولین به‌روزرسانی پس از نصب."
-            : "Step-by-step walkthrough from preparing a bootable USB drive and choosing a boot mode to Calamares partitioning and your first system update."}
+            : "Step-by-step walkthrough from preparing a bootable USB drive and choosing a boot mode to Parch Installer partitioning and your first system update."}
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
           <Link
@@ -288,7 +288,7 @@ export default function InstallPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Step 3: Live Session & Calamares Initial Steps */}
+      {/* Step 3: Live Session & Parch Installer Initial Steps */}
       <section aria-labelledby="live-heading" className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div className="rounded-2xl border border-border bg-card/70 p-6 space-y-3">
           <h2 id="live-heading" className="text-lg sm:text-xl font-bold text-foreground">
@@ -296,8 +296,8 @@ export default function InstallPage({ params }: Props) {
           </h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
             {isFa
-              ? "پارچ ابتدا از روی فلش در حالت زنده بالا می‌آید و هیچ تغییری روی هارد دیسک شما ایجاد نمی‌کند. در این حالت می‌توانید وای‌فای، صدا و برنامه‌ها را آزمایش کنید و سپس روی «نصب پارچ» (Calamares) کلیک کنید."
-              : "Parch boots into a full Live session without modifying your disk. Test Wi-Fi, audio, and hardware first, then launch “Install Parch” (Calamares) from the desktop or menu."}
+              ? "پارچ ابتدا از روی فلش در حالت زنده بالا می‌آید و هیچ تغییری روی هارد دیسک شما ایجاد نمی‌کند. در این حالت می‌توانید وای‌فای، صدا و برنامه‌ها را آزمایش کنید و سپس «Parch Installer» را اجرا کنید."
+              : "Parch boots into a full Live session without modifying your disk. Test Wi-Fi, audio, and hardware first, then launch Parch Installer from the desktop or menu."}
           </p>
         </div>
 

@@ -132,6 +132,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       dir={isFa ? "rtl" : "ltr"}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"&&t!=="system")t="system";var r=t==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t;var d=document.documentElement;d.classList.remove("light","dark");d.classList.add(r);d.style.colorScheme=r;}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body
         style={{
           fontFamily: isFa ? "var(--Estedad)" : "var(--font-ibm-plex-sans)",
@@ -147,7 +154,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(softwareAppSchema).replace(/</g, "\\u003c"),
+          }}
         />
         <Script id="matomo-tag-manager" strategy="afterInteractive">
           {`

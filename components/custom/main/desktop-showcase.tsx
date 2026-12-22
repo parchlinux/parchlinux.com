@@ -52,14 +52,14 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
           alt: "نمای میزکار XFCE و مدیریت بسته در پارچ گنو/لینوکس",
         },
         {
-          id: "dev",
-          label: "محیط توسعه",
-          badge: "پایه آرچ",
-          title: "آماده برای برنامه‌نویسی و ابزارهای خط فرمان",
+          id: "hyprland",
+          label: "Hyprland",
+          badge: "نسخه آزمایشی (RC)",
+          title: "میزکار تایلینگ مدرن با تمرکز بر کیبورد",
           description:
-            "تمام ابزارهای توسعه، کامپایلرها و مخازن به‌روز آرچ با pacman و AUR بدون تاخیر در دسترس‌اند.",
-          image: "/images/sitep2.webp",
-          alt: "محیط توسعه و ترمینال در پارچ گنو/لینوکس",
+            "سریع، روان و مبتنی بر Wayland برای کاربرانی که پنجره‌های کاشی‌کاری‌شده، میانبرهای کیبورد و شخصی‌سازی عمیق را ترجیح می‌دهند.",
+          image: "/blog/fa/one-month-in-parch-september-2026/03-parch-hyprland.webp",
+          alt: "نمای میزکار Hyprland در پارچ گنو/لینوکس",
         },
       ]
     : [
@@ -94,14 +94,14 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
           alt: "Parch GNU/Linux XFCE and package workflow",
         },
         {
-          id: "dev",
-          label: "Developer",
-          badge: "Arch Base",
-          title: "Built for coding and terminal speed",
+          id: "hyprland",
+          label: "Hyprland",
+          badge: "Release Candidate",
+          title: "Keyboard-first Wayland tiling workflow",
           description:
-            "Up-to-date toolchains, containers, and full AUR access ready with pacman and MirrorMan out of the box.",
-          image: "/images/sitep2.webp",
-          alt: "Developer terminal and tooling on Parch GNU/Linux",
+            "Fast, fluid, and modern tiling desktop built on Wayland for users who love shortcuts, clean workspaces, and deep customization.",
+          image: "/blog/en/one-month-in-parch-september-2026/03-parch-hyprland.webp",
+          alt: "Parch GNU/Linux Hyprland desktop environment",
         },
       ];
 
@@ -120,8 +120,8 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground">
             {isFa
-              ? "بین محیط‌های رسمی و گردش کارهای پارچ جابه‌جا شوید."
-              : "Switch between official desktop environments and workflows."}
+              ? "بین محیط‌های رسمی میزکار پارچ جابه‌جا شوید."
+              : "Switch between official Parch desktop environments."}
           </p>
         </div>
 
@@ -135,11 +135,13 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
             return (
               <button
                 key={tab.id}
+                id={`showcase-tab-${tab.id}`}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
+                aria-controls={`showcase-panel-${tab.id}`}
                 onClick={() => setActiveId(tab.id)}
-                className={`min-h-10 rounded-lg px-4 py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                className={`min-h-10 rounded-lg px-4 py-2 text-xs sm:text-sm font-medium transition-all duration-300 ease-out cursor-pointer ${
                   isActive
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "border border-border bg-background/70 text-muted-foreground hover:text-foreground hover:border-foreground/30"
@@ -152,21 +154,36 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
         </div>
       </div>
 
-      <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-        <div className="lg:col-span-8 overflow-hidden rounded-xl border border-border bg-background shadow-xl">
-          <Image
-            key={current.image}
-            src={current.image}
-            alt={current.alt}
-            width={1280}
-            height={720}
-            quality={75}
-            sizes="(max-width: 1024px) 100vw, 760px"
-            className="w-full h-auto object-cover"
-          />
+      <div
+        id={`showcase-panel-${current.id}`}
+        role="tabpanel"
+        aria-labelledby={`showcase-tab-${current.id}`}
+        className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center"
+      >
+        <div className="relative lg:col-span-8 aspect-video overflow-hidden rounded-xl border border-border bg-background shadow-xl">
+          {tabs.map((tab) => {
+            const isActive = tab.id === current.id;
+            return (
+              <Image
+                key={tab.id}
+                src={tab.image}
+                alt={tab.alt}
+                width={1280}
+                height={720}
+                quality={75}
+                sizes="(max-width: 1024px) 100vw, 760px"
+                aria-hidden={!isActive}
+                className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isActive
+                    ? "opacity-100 scale-100"
+                    : "pointer-events-none opacity-0 scale-[1.03]"
+                }`}
+              />
+            );
+          })}
         </div>
 
-        <div className="lg:col-span-4 space-y-5">
+        <div key={current.id} className="lg:col-span-4 space-y-5 showcase-content-in">
           <span className="inline-block rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-parch">
             {current.badge}
           </span>

@@ -22,7 +22,7 @@ import { useTheme } from "@/components/theme-provider";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 import {
   SiBluesky,
@@ -42,11 +42,11 @@ export default function Footer() {
   const router = useRouter();
   const pathname = usePathname();
   const t = useTranslations("Footer");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   const changeLanguage = (lang: "en" | "fa") => {
     if (!pathname) return;
@@ -216,7 +216,7 @@ export default function Footer() {
         { labelKey: "web", href: "/team", internal: true },
       ],
     },
-  ];
+  ] as const;
 
   return (
     <footer className="w-full mt-auto border-t border-border/70 bg-card/40 pt-12 md:pb-10 pb-6">
@@ -273,7 +273,7 @@ export default function Footer() {
             {footerColumns.map((col) => (
               <FooterColumn key={col.titleKey}>
                 <h3 className="text-sm pt-1 font-semibold">
-                  {t(`columns.${col.titleKey}.title` as any)}
+                  {t(`columns.${col.titleKey}.title`)}
                 </h3>
                 {col.items.map((item) =>
                   item.internal ? (
@@ -282,7 +282,7 @@ export default function Footer() {
                       href={`/${locale}${item.href}`}
                       className="text-muted-foreground text-sm block hover:underline"
                     >
-                      {t(`columns.${col.titleKey}.items.${item.labelKey}` as any)}
+                      {t(`columns.${col.titleKey}.items.${item.labelKey}` as Parameters<typeof t>[0])}
                     </Link>
                   ) : (
                     <Link
@@ -292,7 +292,7 @@ export default function Footer() {
                       rel="noopener noreferrer"
                       className="text-muted-foreground text-sm block hover:underline"
                     >
-                      {t(`columns.${col.titleKey}.items.${item.labelKey}` as any)}
+                      {t(`columns.${col.titleKey}.items.${item.labelKey}` as Parameters<typeof t>[0])}
                     </Link>
                   )
                 )}

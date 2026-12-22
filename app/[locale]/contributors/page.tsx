@@ -110,7 +110,8 @@ export default function Contributors({ params }: PageProps<"/[locale]">) {
                         {contributor.name}
                       </h3>
                       <span
-                        className="text-xs text-muted-foreground font-mono truncate dir-ltr text-start"
+                        dir="ltr"
+                        className="text-xs text-muted-foreground font-mono truncate text-start"
                       >
                         {contributor.id}
                       </span>

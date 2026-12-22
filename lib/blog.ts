@@ -158,7 +158,11 @@ export function getAllPosts(locale: string): BlogPostMeta[] {
     .map((file) => postFromFile(path.join(directory, file), safeLocale))
     .filter((post) => !post.draft)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .map(({ content: _content, ...meta }) => meta);
+    .map((post) => {
+      const { content: omitted, ...meta } = post;
+      void omitted;
+      return meta;
+    });
 }
 
 export function getPostBySlug(locale: string, slug: string): BlogPost | null {
@@ -167,15 +171,19 @@ export function getPostBySlug(locale: string, slug: string): BlogPost | null {
 
   if (!fs.existsSync(directory)) return null;
 
-  const file = fs
+  const entries = fs
     .readdirSync(directory)
-    .filter((entry) => /\.mdx?$/.test(entry))
-    .find((entry) => path.basename(entry, path.extname(entry)) === slug);
+    .filter((entry) => /\.mdx?$/.test(entry));
 
-  if (!file) return null;
+  for (const entry of entries) {
+    const post = postFromFile(path.join(directory, entry), safeLocale);
+    const filename = path.basename(entry, path.extname(entry));
+    if (filename === slug || post.slug === slug) {
+      return post.draft ? null : post;
+    }
+  }
 
-  const post = postFromFile(path.join(directory, file), safeLocale);
-  return post.draft ? null : post;
+  return null;
 }
 
 export function getAllPostSlugs() {

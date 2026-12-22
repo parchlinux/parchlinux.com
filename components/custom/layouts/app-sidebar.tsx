@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import {
   BookOpen,
   Download,
@@ -8,18 +7,12 @@ import {
   Layers,
   MessagesSquare,
   Newspaper,
-  X,
+  ArrowUpRight,
 } from "lucide-react";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import { useSidebar } from "@/components/ui/sidebar";
 
 export function AppSidebar() {
@@ -32,6 +25,19 @@ export function AppSidebar() {
   const nextLocale = isFa ? "en" : "fa";
   const cleanPath = pathname ? pathname.replace(/^\/(en|fa)/, "") : "";
   const switchHref = `/${nextLocale}${cleanPath}`;
+
+  useEffect(() => {
+    if (!openMobile) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenMobile(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [openMobile, setOpenMobile]);
+
+  useEffect(() => {
+    setOpenMobile(false);
+  }, [pathname, setOpenMobile]);
 
   const items = [
     {
@@ -69,71 +75,91 @@ export function AppSidebar() {
   if (!isMobile) return null;
 
   return (
-    <Sheet open={openMobile} onOpenChange={setOpenMobile}>
-      <SheetContent
-        side="top"
-        className="!fixed !left-1/2 !right-auto !top-0 !h-auto !w-[min(100vw,28rem)] !max-w-[100vw] !-translate-x-1/2 !transform !max-h-[min(80dvh,38rem)] !overflow-y-auto !overscroll-contain !rounded-b-2xl !border !border-t-0 !border-border !bg-background !p-0 !text-foreground !shadow-lg [&>button]:hidden"
+    <>
+      {/* Backdrop */}
+      <div
+        aria-hidden="true"
+        onClick={() => setOpenMobile(false)}
+        className={`fixed inset-x-0 top-16 bottom-0 z-40 bg-black/50 backdrop-blur-[2px] transition-opacity duration-200 ${
+          openMobile
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+        }`}
+      />
+
+      {/* Dropdown panel anchored directly below header */}
+      <div
+        role="dialog"
+        aria-modal="false"
+        aria-label={isFa ? "منوی ناوبری" : "Navigation menu"}
+        aria-hidden={!openMobile}
+        className={`fixed inset-x-0 top-16 z-40 origin-top border-b border-border/80 bg-background/95 backdrop-blur-xl shadow-2xl transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          openMobile
+            ? "translate-y-0 opacity-100 pointer-events-auto"
+            : "-translate-y-2 opacity-0 pointer-events-none"
+        }`}
       >
-        <SheetHeader className="sr-only">
-          <SheetTitle>Parch GNU/Linux</SheetTitle>
-          <SheetDescription>Navigation menu</SheetDescription>
-        </SheetHeader>
-
-        <div className="mx-auto w-full max-w-md px-4 pb-5 pt-4">
-          <div className="mb-3 flex items-center justify-between border-b border-border pb-3">
-            <span className="text-base font-semibold tracking-tight">
-              Parch GNU/Linux
-            </span>
-
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setOpenMobile(false)}
-              className="size-10 rounded-lg"
-              aria-label={isFa ? "بستن منو" : "Close menu"}
-            >
-              <X className="size-5" aria-hidden="true" />
-            </Button>
-          </div>
-
-          <nav className="grid grid-cols-1 gap-1.5">
+        <div className="mx-auto w-full max-w-6xl px-4 py-3 sm:px-6">
+          <nav className="flex flex-col divide-y divide-border/50">
             {items.map((item) => {
               const Icon = item.icon;
-              return (
+              const isActive =
+                !item.out &&
+                (pathname === item.url ||
+                  (item.url !== `/${locale}` &&
+                    pathname?.startsWith(`${item.url}/`)));
+
+              return item.out ? (
+                <a
+                  key={item.title}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={openMobile ? 0 : -1}
+                  onClick={() => setOpenMobile(false)}
+                  className="flex items-center justify-between py-3 px-2 text-sm font-medium text-foreground/90 transition-colors hover:text-parch"
+                >
+                  <span className="flex items-center gap-3">
+                    <Icon className="size-4 text-parch shrink-0" aria-hidden="true" />
+                    <span>{item.title}</span>
+                  </span>
+                  <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden="true" />
+                </a>
+              ) : (
                 <Link
                   key={item.title}
                   href={item.url}
-                  target={item.out ? "_blank" : undefined}
-                  rel={item.out ? "noopener noreferrer" : undefined}
+                  tabIndex={openMobile ? 0 : -1}
                   onClick={() => setOpenMobile(false)}
-                  className="flex min-h-11 items-center gap-3 rounded-lg border border-border/60 px-3 py-2 text-sm font-medium transition-colors hover:bg-muted"
+                  className={`flex items-center justify-between py-3 px-2 text-sm font-medium transition-colors hover:text-parch ${
+                    isActive ? "text-parch" : "text-foreground/90"
+                  }`}
                 >
-                  <Icon className="size-4 text-parch shrink-0" aria-hidden="true" />
-                  <span>{item.title}</span>
+                  <span className="flex items-center gap-3">
+                    <Icon className="size-4 text-parch shrink-0" aria-hidden="true" />
+                    <span>{item.title}</span>
+                  </span>
+                  {isActive && (
+                    <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+                  )}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="mt-4 flex items-center gap-2">
+          <div className="mt-2 pt-3 border-t border-border/60">
             <Link
               href={switchHref}
+              tabIndex={openMobile ? 0 : -1}
               onClick={() => setOpenMobile(false)}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-border text-sm font-medium hover:bg-muted"
+              className="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-muted/60 text-sm font-medium text-foreground transition-colors hover:bg-muted"
             >
-              <Globe className="size-4" aria-hidden="true" />
+              <Globe className="size-4 text-muted-foreground" aria-hidden="true" />
               <span>{isFa ? "English" : "فارسی"}</span>
-            </Link>
-            <Link
-              href={`/${locale}/download`}
-              onClick={() => setOpenMobile(false)}
-              className="inline-flex h-11 flex-1 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground hover:opacity-90"
-            >
-              {t("download")}
             </Link>
           </div>
         </div>
-      </SheetContent>
-    </Sheet>
+      </div>
+    </>
   );
 }

@@ -88,15 +88,15 @@ export default function Download({ params }: PageProps<"/[locale]">) {
   const t = useTranslations("DownloadPage");
 
   const translatedDownloads = downloads.map((download) => {
-    const key = download.title;
+    const key = download.title as "kde" | "gnome" | "xfce" | "hyprland";
 
     return {
       ...download,
-      title: t(`titles.${key}` as any),
-      description: t(`descriptions.${key}` as any),
+      title: t(`titles.${key}`),
+      description: t(`descriptions.${key}`),
       links: download.links.map((link) => ({
         ...link,
-        title: t(`downloadTitles.${link.version.toLowerCase()}` as any),
+        title: t(`downloadTitles.${link.version.toLowerCase() as "x64"}`),
       })),
     };
   });

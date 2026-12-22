@@ -44,7 +44,6 @@ export default function EditionPicker({
 
   const [step, setStep] = useState<1 | 2 | "result">(1);
   const [feel, setFeel] = useState<DesktopFeel | null>(null);
-  const [machine, setMachine] = useState<MachineType | null>(null);
   const [picked, setPicked] = useState<EditionKey>("kde");
   const [runnerUp, setRunnerUp] = useState<EditionKey>("xfce");
   const [lightweightNote, setLightweightNote] = useState(false);
@@ -55,9 +54,14 @@ export default function EditionPicker({
     const param = new URLSearchParams(window.location.search).get("pick");
     if (param && VALID_PICKS.includes(param as EditionKey)) {
       const key = param as EditionKey;
-      setPicked(key);
-      setRunnerUp(key === "kde" ? "xfce" : key === "gnome" ? "kde" : key === "xfce" ? "kde" : "gnome");
-      setStep("result");
+      const frame = window.requestAnimationFrame(() => {
+        setPicked(key);
+        setRunnerUp(
+          key === "kde" ? "xfce" : key === "gnome" ? "kde" : key === "xfce" ? "kde" : "gnome"
+        );
+        setStep("result");
+      });
+      return () => window.cancelAnimationFrame(frame);
     }
   }, []);
 
@@ -78,7 +82,6 @@ export default function EditionPicker({
   };
 
   const handleMachineSelect = (choice: MachineType) => {
-    setMachine(choice);
     const chosenFeel = feel ?? "familiar";
 
     let primary: EditionKey = "kde";
@@ -124,7 +127,6 @@ export default function EditionPicker({
 
   const startOver = () => {
     setFeel(null);
-    setMachine(null);
     setLightweightNote(false);
     setStep(1);
     syncQueryParam(null);
@@ -209,21 +211,21 @@ export default function EditionPicker({
   const editionCopy: Record<EditionKey, EditionResultCopy> = isFa
     ? {
         kde: {
-          headline: "شروع با پارچ KDE Plasma",
+          headline: "شروع با پارچ پلاسما",
           body: "اگر از ویندوز می‌آیید یا کنترل کامل روی میزکار را دوست دارید، پلاسما از روز اول برایتان آشناست. همه‌چیز از پنل‌ها تا فونت‌های فارسی بدون دست زدن به فایل کانفیگ قابل تنظیم است.",
-          cta: "دانلود پارچ KDE",
+          cta: "دانلود پارچ پلاسما",
           secondaryPrefix: "نسخه سبک‌تر می‌خواهید؟",
           secondaryTargetLabel: "مشاهده پارچ XFCE",
           defaultRunnerUp: "xfce",
           screenshot: "/images/sitep1.webp",
-          screenshotAlt: "پیش‌نمایش میزکار پارچ KDE Plasma",
+          screenshotAlt: "پیش‌نمایش میزکار پارچ پلاسما",
         },
         gnome: {
           headline: "شروع با پارچ GNOME",
           body: "طراحی شده تا از سر راه کنار برود و روی کارتان تمرکز کنید. ژست‌های تاچ‌پد، فضاهای کاری و تنظیمات فارسی و راست‌به‌چپ پارچ از ابتدا آماده هستند.",
           cta: "دانلود پارچ GNOME",
           secondaryPrefix: "نوار وظیفه کلاسیک را ترجیح می‌دهید؟",
-          secondaryTargetLabel: "مشاهده پارچ KDE",
+          secondaryTargetLabel: "مشاهده پارچ پلاسما",
           defaultRunnerUp: "kde",
           screenshot: "/images/sitep6.webp",
           screenshotAlt: "پیش‌نمایش میزکار پارچ GNOME",
@@ -233,7 +235,7 @@ export default function EditionPicker({
           body: "سریع، پایدار و کم‌مصرف در رم، بدون ظاهر قدیمی. جان تازه‌ای به لپ‌تاپ‌های قدیمی‌تر می‌دهد و همچنان پارچ‌استور، اسنپ‌شات Btrfs و مخازن کامل آرچ را دارد.",
           cta: "دانلود پارچ XFCE",
           secondaryPrefix: "رم بیشتری در اختیار دارید؟",
-          secondaryTargetLabel: "مشاهده پارچ KDE",
+          secondaryTargetLabel: "مشاهده پارچ پلاسما",
           defaultRunnerUp: "kde",
           screenshot: "/images/sitep5.webp",
           screenshotAlt: "پیش‌نمایش میزکار پارچ XFCE",
@@ -252,21 +254,21 @@ export default function EditionPicker({
       }
     : {
         kde: {
-          headline: "Start with Parch KDE Plasma",
+          headline: "Start with Parch Plasma",
           body: "If you are coming from Windows or just like having full control over your desktop, Plasma feels natural on day one. Everything is tweakable, from panels to Persian fonts, without touching a config file.",
-          cta: "Download Parch KDE",
+          cta: "Download Parch Plasma",
           secondaryPrefix: "Want something even lighter?",
           secondaryTargetLabel: "See Parch XFCE",
           defaultRunnerUp: "xfce",
           screenshot: "/images/sitep1.webp",
-          screenshotAlt: "Parch KDE Plasma desktop preview",
+          screenshotAlt: "Parch Plasma desktop preview",
         },
         gnome: {
           headline: "Start with Parch GNOME",
           body: "Built to stay out of your way so you can focus on your work. Touchpad gestures, workspaces, and Parch's Persian/RTL defaults come tuned out of the box with no extension hunting required.",
           cta: "Download Parch GNOME",
           secondaryPrefix: "Prefer a traditional taskbar?",
-          secondaryTargetLabel: "See Parch KDE",
+          secondaryTargetLabel: "See Parch Plasma",
           defaultRunnerUp: "kde",
           screenshot: "/images/sitep6.webp",
           screenshotAlt: "Parch GNOME desktop preview",
@@ -276,7 +278,7 @@ export default function EditionPicker({
           body: "Fast, rock-solid, and gentle on memory, without looking dated. It breathes new life into older laptops while still giving you ParchStore, Btrfs rollback snapshots, and full Arch repos.",
           cta: "Download Parch XFCE",
           secondaryPrefix: "Have extra RAM to spare?",
-          secondaryTargetLabel: "See Parch KDE",
+          secondaryTargetLabel: "See Parch Plasma",
           defaultRunnerUp: "kde",
           screenshot: "/images/sitep5.webp",
           screenshotAlt: "Parch XFCE desktop preview",
@@ -295,7 +297,7 @@ export default function EditionPicker({
       };
 
   const editionNames: Record<EditionKey, string> = {
-    kde: "Parch KDE",
+    kde: "Parch Plasma",
     gnome: "Parch GNOME",
     xfce: "Parch XFCE",
     hyprland: "Hyprland RC",
@@ -488,7 +490,7 @@ export default function EditionPicker({
                   <>
                     آماده پاک کردن درایو نیستید؟ ابتدا{" "}
                     <Link href={`/${locale}/install`} className="text-parch hover:underline font-medium">
-                      Parch To Go را روی فلش امتحان کنید
+                      پارچ را به‌صورت Live روی فلش امتحان کنید
                     </Link>
                     .
                   </>
@@ -496,7 +498,7 @@ export default function EditionPicker({
                   <>
                     Not ready to wipe your drive? Try{" "}
                     <Link href={`/${locale}/install`} className="text-parch hover:underline font-medium">
-                      Parch To Go on a USB stick first
+                      a Live USB session first
                     </Link>
                     .
                   </>

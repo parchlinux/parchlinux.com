@@ -503,9 +503,7 @@ declare const messages: {
       "hardwareTitle": "Drivers and codecs",
       "hardwareDesc": "Hardware drivers, multimedia codecs and power management are installed and set up for you.",
       "snapshotsTitle": "A restore point before every update",
-      "snapshotsDesc": "The installer lays out Btrfs subvolumes (@, @home, @snapshots). A snapshot is taken before and after each update, and if one goes wrong you boot the earlier state from the boot menu.",
-      "persianTitle": "Persian, done properly",
-      "persianDesc": "Persian fonts, a full right-to-left layout, the Jalali calendar, a Persian keyboard and the Firefox fixes are there from the start."
+      "snapshotsDesc": "The installer lays out Btrfs subvolumes (@, @home, @snapshots). A snapshot is taken before and after each update, and if one goes wrong you boot the earlier state from the boot menu."
     },
     "tools": {
       "title": "Tools the Parch team builds",

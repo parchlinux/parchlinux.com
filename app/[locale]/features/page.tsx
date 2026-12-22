@@ -14,7 +14,6 @@ import {
   Gamepad2,
   Gauge,
   HardDriveDownload,
-  Languages,
   Layers,
   MemoryStick,
   Monitor,
@@ -87,7 +86,6 @@ const SPEC = [
 const FIRST_BOOT = [
   { key: "hardware", icon: Cpu },
   { key: "snapshots", icon: RotateCcw },
-  { key: "persian", icon: Languages },
 ] as const;
 
 const LATEST_TECH = [
@@ -220,7 +218,7 @@ export default function FeaturesPage({ params }: Props) {
         {/* Ready on first boot */}
         <section className="flex flex-col gap-10">
           <SectionHead title={t("firstBoot.title")} subtitle={t("firstBoot.subtitle")} />
-          <div className="grid gap-x-10 gap-y-10 md:grid-cols-3">
+          <div className="grid gap-x-10 gap-y-10 md:grid-cols-2">
             {FIRST_BOOT.map(({ key, icon: Icon }) => (
               <div key={key} className="flex flex-col gap-2.5 border-t border-border pt-5">
                 <div className="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-card text-parch">

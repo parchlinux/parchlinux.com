@@ -121,7 +121,7 @@ const TOOLS: Array<{
   {
     key: "gamehub",
     icon: Gamepad2,
-    image: "/blog/fa/twip-newstuff-mirrorman-grub/01-gamehub-1024x546.png",
+    image: "/images/gamehub.png",
     imageAltEn: "Parch GameHub dashboard showing GPU status and launchers",
     imageAltFa: "نمای داشبورد گیم‌هاب پارچ با وضعیت کارت گرافیک و لانچرها",
   },

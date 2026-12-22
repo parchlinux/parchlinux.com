@@ -533,7 +533,7 @@
     },
     "upcoming": {
       "title": "In development",
-      "subtitle": "Two bigger projects that are not in a release yet.",
+      "subtitle": "Projects and tools actively being built for upcoming Parch releases.",
       "immutable": {
         "name": "Parch Immutable",
         "meta": "parch-bootc, first alpha",
@@ -545,6 +545,21 @@
         "meta": "Accessibility",
         "desc": "Speech and a screen reader from the boot menu on, so a blind person can install and use Parch without sighted help. The voice runs fully offline and sends nothing to a server.",
         "link": "About Hamnava"
+      },
+      "wmManager": {
+        "name": "Hyprland & labwc Manager",
+        "meta": "Wayland compositors & shells",
+        "desc": "Manage Hyprland from one place, switch between Hyprland shells, and tweak both Hyprland and labwc down to the finest detail without hunting through config files."
+      },
+      "tweaks": {
+        "name": "Parch Tweaks",
+        "meta": "System, kernel, shell, DNS & Parch MCP",
+        "desc": "A unified control panel for tuning system settings, kernels, shells, DNS configuration, and Parch MCP integration—all from one clean interface."
+      },
+      "windowsTry": {
+        "name": "One-Click Try on Windows",
+        "meta": "Windows preview launcher",
+        "desc": "Boot and test Parch Linux directly from Windows with a single click—no USB flashing, partitioning, or manual virtual machine setup required."
       }
     },
     "compare": {

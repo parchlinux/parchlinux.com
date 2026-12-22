@@ -160,6 +160,8 @@ export default function FeaturesPage({ params }: Props) {
     },
   ] as const;
 
+  const upcomingTools = ["wmManager", "tweaks", "windowsTry"] as const;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -278,31 +280,6 @@ export default function FeaturesPage({ params }: Props) {
           </ul>
         </section>
 
-        {/* Not released yet */}
-        <section className="flex flex-col gap-10">
-          <SectionHead title={t("upcoming.title")} subtitle={t("upcoming.subtitle")} />
-          <div className="grid rounded-xl border border-border md:grid-cols-2">
-            {upcoming.map(({ key, href }, i) => (
-              <article
-                key={key}
-                className={`flex flex-col gap-4 p-6 sm:p-8 ${i > 0 ? "border-t border-border md:border-t-0 md:border-s" : ""}`}
-              >
-                <div className="flex flex-col gap-1">
-                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight">{t(`upcoming.${key}.name`)}</h3>
-                  <p className="text-xs text-muted-foreground">{t(`upcoming.${key}.meta`)}</p>
-                </div>
-                <p className="text-[15px] text-muted-foreground leading-relaxed text-pretty">
-                  {t(`upcoming.${key}.desc`)}
-                </p>
-                <Link href={href} className={`${textLink} mt-auto self-start pt-2`}>
-                  {t(`upcoming.${key}.link`)}
-                  <ArrowIcon className={`h-3.5 w-3.5 ${nudge}`} aria-hidden="true" />
-                </Link>
-              </article>
-            ))}
-          </div>
-        </section>
-
         {/* Using latest technologies */}
         <section className="flex flex-col gap-10">
           <SectionHead
@@ -331,6 +308,49 @@ export default function FeaturesPage({ params }: Props) {
             <Sparkles className="size-3.5 text-parch shrink-0" aria-hidden="true" />
             <span>{t("latestTech.note")}</span>
           </p>
+        </section>
+
+        {/* Not released yet */}
+        <section className="flex flex-col gap-10">
+          <SectionHead title={t("upcoming.title")} subtitle={t("upcoming.subtitle")} />
+          <div className="rounded-xl border border-border overflow-hidden">
+            <div className="grid md:grid-cols-2 border-b border-border">
+              {upcoming.map(({ key, href }, i) => (
+                <article
+                  key={key}
+                  className={`flex flex-col gap-4 p-6 sm:p-8 ${i > 0 ? "border-t border-border md:border-t-0 md:border-s" : ""}`}
+                >
+                  <div className="flex flex-col gap-1">
+                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight">{t(`upcoming.${key}.name`)}</h3>
+                    <p className="text-xs text-muted-foreground">{t(`upcoming.${key}.meta`)}</p>
+                  </div>
+                  <p className="text-[15px] text-muted-foreground leading-relaxed text-pretty">
+                    {t(`upcoming.${key}.desc`)}
+                  </p>
+                  <Link href={href} className={`${textLink} mt-auto self-start pt-2`}>
+                    {t(`upcoming.${key}.link`)}
+                    <ArrowIcon className={`h-3.5 w-3.5 ${nudge}`} aria-hidden="true" />
+                  </Link>
+                </article>
+              ))}
+            </div>
+            <div className="grid md:grid-cols-3">
+              {upcomingTools.map((key, i) => (
+                <article
+                  key={key}
+                  className={`flex flex-col gap-3 p-6 sm:p-8 ${i > 0 ? "border-t border-border md:border-t-0 md:border-s" : ""}`}
+                >
+                  <div className="flex flex-col gap-1">
+                    <h3 className="text-lg sm:text-xl font-bold tracking-tight">{t(`upcoming.${key}.name`)}</h3>
+                    <p className="text-xs text-muted-foreground">{t(`upcoming.${key}.meta`)}</p>
+                  </div>
+                  <p className="text-[15px] text-muted-foreground leading-relaxed text-pretty">
+                    {t(`upcoming.${key}.desc`)}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* Download */}

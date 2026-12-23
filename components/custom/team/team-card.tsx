@@ -24,6 +24,9 @@ export interface TeamCardProps {
 // Simple role categorizer for visual distinction matching download badges
 function getRoleBadgeVariant(role: string) {
   const normalized = role.toLowerCase();
+  if (normalized.includes("former")) {
+    return "bg-muted text-muted-foreground border-border/60";
+  }
   if (normalized.includes("founder") || normalized.includes("leader")) {
     return "bg-primary/15 text-primary border-primary/30";
   }
@@ -51,12 +54,12 @@ const TeamCard = ({
   const badgeStyle = getRoleBadgeVariant(role);
 
   return (
-    <Card className="group relative flex flex-col justify-between h-full overflow-hidden rounded-2xl border border-border/70 bg-card/80 p-5 sm:p-6 backdrop-blur-md transition-all duration-300 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5">
+    <Card className="group relative flex flex-col justify-between h-full overflow-hidden rounded-2xl border border-border/70 bg-card/80 p-4 sm:p-5 lg:p-4 transition-colors duration-200 hover:border-primary/50">
       {/* Top Profile Content */}
-      <div className="flex flex-col items-center text-center space-y-4">
+      <div className="flex flex-col items-center text-center space-y-3.5">
         {/* Avatar with refined container & subtle hover zoom */}
         <div className="relative shrink-0 p-1 rounded-2xl bg-muted/60 border border-border/40 group-hover:border-primary/40 transition-colors">
-          <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-xl overflow-hidden bg-muted/40">
+          <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-muted/40">
             <Image
               src={image}
               alt={imageAlt || `${name} profile picture`}
@@ -69,13 +72,13 @@ const TeamCard = ({
 
         {/* Identity Details */}
         <div className="space-y-1.5 w-full">
-          <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
+          <h3 className="text-base sm:text-lg font-bold tracking-tight text-foreground transition-colors group-hover:text-primary leading-snug">
             {name}
           </h3>
           <div>
             <Badge
               variant="outline"
-              className={`text-xs px-2.5 py-0.5 font-medium rounded-md ${badgeStyle}`}
+              className={`text-xs px-2.5 py-0.5 font-medium rounded-md whitespace-normal text-center leading-tight ${badgeStyle}`}
             >
               {role}
             </Badge>

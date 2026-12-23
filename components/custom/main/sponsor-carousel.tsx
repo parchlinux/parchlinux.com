@@ -23,7 +23,8 @@ export default function SponsorsCarousel() {
               <CardContent className="flex justify-center items-center h-28">
                 <Image
                   src={sponsor.logo}
-                  alt={sponsor.name}
+                  alt=""
+                  aria-hidden="true"
                   width={80}
                   height={80}
                   className="object-contain"

@@ -19,9 +19,10 @@ import { cn } from "@/lib/utils";
 import { ArrowUpRight, LaptopMinimal, Linkedin, Moon, Sun } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "@/components/theme-provider";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 import {
   SiBluesky,
@@ -41,11 +42,11 @@ export default function Footer() {
   const router = useRouter();
   const pathname = usePathname();
   const t = useTranslations("Footer");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   const changeLanguage = (lang: "en" | "fa") => {
     if (!pathname) return;
@@ -172,6 +173,8 @@ export default function Footer() {
       items: [
         { labelKey: "features", href: "/features", internal: true },
         { labelKey: "download", href: "/download", internal: true },
+        { labelKey: "install", href: "/install", internal: true },
+        { labelKey: "privacy", href: "/privacy", internal: true },
       ],
     },
     {
@@ -205,32 +208,45 @@ export default function Footer() {
         },
       ],
     },
-    {
-      titleKey: "team",
-      items: [
-        { labelKey: "technical", href: "/team", internal: true },
-        { labelKey: "design", href: "/team", internal: true },
-        { labelKey: "web", href: "/team", internal: true },
-      ],
-    },
-  ];
+  ] as const;
 
   return (
-    <footer className="w-full mt-auto pt-12 md:pb-8 pb-4">
-      <div className="container mx-auto max-w-7xl px-6 md:px-8 flex flex-col md:flex-row justify-between gap-6">
+    <footer className="w-full mt-auto border-t border-border/70 bg-card/40 pt-12 md:pb-10 pb-6">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 flex flex-col md:flex-row justify-between gap-8">
         <FooterSect className="w-full">
           <FooterContent className="lg:flex flex-wrap justify-between gap-8 w-full">
-            <FooterColumn className="lg:order-first order-last flex flex-col sm:items-start items-center gap-2 sm:m-0 mx-auto col-span-2">
+            <FooterColumn className="lg:order-first order-last flex flex-col sm:items-start items-center gap-3 sm:m-0 mx-auto col-span-2">
+              <Link href={`/${locale}`} className="inline-flex items-center gap-2.5">
+                <Image
+                  src="/logo-white.svg"
+                  width={22}
+                  height={22}
+                  alt=""
+                  aria-hidden="true"
+                  className="hidden dark:block"
+                />
+                <Image
+                  src="/logo-dark.svg"
+                  width={22}
+                  height={22}
+                  alt=""
+                  aria-hidden="true"
+                  className="block dark:hidden"
+                />
+                <span className="text-sm font-semibold tracking-tight text-foreground">
+                  Parch GNU/Linux
+                </span>
+              </Link>
               <div className="flex items-center gap-1">
                 <h3 className="text-xs">
                   <Link
                     href="mailto:contact@parchlinux.com"
-                    className="underline"
+                    className="text-muted-foreground hover:text-parch underline underline-offset-4"
                   >
                     contact@parchlinux.com
                   </Link>
                 </h3>
-                <ArrowUpRight size={16} aria-hidden="true" />
+                <ArrowUpRight size={14} className="text-muted-foreground" aria-hidden="true" />
               </div>
               <div className="flex flex-wrap justify-center sm:justify-start md:gap-4 gap-3 mt-2">
                 {socials.map((social) => (
@@ -249,7 +265,7 @@ export default function Footer() {
             {footerColumns.map((col) => (
               <FooterColumn key={col.titleKey}>
                 <h3 className="text-sm pt-1 font-semibold">
-                  {t(`columns.${col.titleKey}.title` as any)}
+                  {t(`columns.${col.titleKey}.title`)}
                 </h3>
                 {col.items.map((item) =>
                   item.internal ? (
@@ -258,7 +274,7 @@ export default function Footer() {
                       href={`/${locale}${item.href}`}
                       className="text-muted-foreground text-sm block hover:underline"
                     >
-                      {t(`columns.${col.titleKey}.items.${item.labelKey}` as any)}
+                      {t(`columns.${col.titleKey}.items.${item.labelKey}` as Parameters<typeof t>[0])}
                     </Link>
                   ) : (
                     <Link
@@ -268,7 +284,7 @@ export default function Footer() {
                       rel="noopener noreferrer"
                       className="text-muted-foreground text-sm block hover:underline"
                     >
-                      {t(`columns.${col.titleKey}.items.${item.labelKey}` as any)}
+                      {t(`columns.${col.titleKey}.items.${item.labelKey}` as Parameters<typeof t>[0])}
                     </Link>
                   )
                 )}
@@ -276,7 +292,11 @@ export default function Footer() {
             ))}
             <FooterColumn className="sm:order-last order-first flex flex-col items-center sm:items-start gap-2 lg:w-fit w-full max-w-74 mx-auto sm:mx-0 sm:col-span-1 col-span-2">
               <Select onValueChange={changeLanguage} defaultValue={locale}>
-                <SelectTrigger className="w-full rounded-full" dir="auto">
+                <SelectTrigger
+                  className="w-full rounded-lg"
+                  dir="auto"
+                  aria-label={t("languageSelect.placeholder")}
+                >
                   <SelectValue placeholder={t("languageSelect.placeholder")} />
                 </SelectTrigger>
                 <SelectContent>
@@ -293,9 +313,11 @@ export default function Footer() {
                 <Button
                   variant="outline"
                   size="icon"
+                  aria-label={locale === "fa" ? "تم سیستم" : "System theme"}
+                  aria-pressed={mounted && theme === "system"}
                   className={cn(
-                    "rounded-s-full border-e-0",
-                    mounted && theme === "system" && "bg-foreground! text-background!"
+                    "rounded-s-lg border-e-0",
+                    mounted && theme === "system" && "bg-primary! text-primary-foreground! border-primary!"
                   )}
                   onClick={() => setTheme("system")}
                 >
@@ -304,9 +326,11 @@ export default function Footer() {
                 <Button
                   variant="outline"
                   size="icon"
+                  aria-label={locale === "fa" ? "تم روشن" : "Light theme"}
+                  aria-pressed={mounted && theme === "light"}
                   className={cn(
                     "border-x-0",
-                    mounted && theme === "light" && "bg-foreground! text-background!"
+                    mounted && theme === "light" && "bg-primary! text-primary-foreground! border-primary!"
                   )}
                   onClick={() => setTheme("light")}
                 >
@@ -315,9 +339,11 @@ export default function Footer() {
                 <Button
                   variant="outline"
                   size="icon"
+                  aria-label={locale === "fa" ? "تم تیره" : "Dark theme"}
+                  aria-pressed={mounted && theme === "dark"}
                   className={cn(
-                    "rounded-e-full",
-                    mounted && theme === "dark" && "bg-foreground! text-background!"
+                    "rounded-e-lg",
+                    mounted && theme === "dark" && "bg-primary! text-primary-foreground! border-primary!"
                   )}
                   onClick={() => setTheme("dark")}
                 >

@@ -16,7 +16,6 @@ import {
   XCircle,
   Type,
   Palette,
-  Sparkles,
   ExternalLink,
 } from "lucide-react";
 
@@ -59,6 +58,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Parch GNU/Linux",
       locale: isFa ? "fa_IR" : "en_US",
       type: "website",
+      images: [
+        {
+          url: "https://parchlinux.com/images/sitep1.webp",
+          width: 2420,
+          height: 1353,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["https://parchlinux.com/images/sitep1.webp"],
     },
   };
 }
@@ -107,8 +120,8 @@ export default function PresskitPage({ params }: PageProps<"/[locale]">) {
     },
   ];
 
-  const dos = [0, 1, 2, 3].map((i) => t(`rulesSection.dos.${i}` as any));
-  const donts = [0, 1, 2, 3].map((i) => t(`rulesSection.donts.${i}` as any));
+  const dos = ([0, 1, 2, 3] as const).map((i) => t(`rulesSection.dos.${i}`));
+  const donts = ([0, 1, 2, 3] as const).map((i) => t(`rulesSection.donts.${i}`));
 
   return (
     <div className="container mx-auto max-w-7xl lg:px-4 md:px-8 sm:px-6 px-4 py-4 sm:py-8 space-y-12 sm:space-y-14">
@@ -158,10 +171,10 @@ export default function PresskitPage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* Story & Philosophy Card */}
-      <section className="rounded-2xl border border-border/70 bg-card/80 p-6 sm:p-8 backdrop-blur-md">
+      <section className="rounded-2xl border border-border/70 bg-card/80 p-6 sm:p-8">
         <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 text-primary font-semibold text-sm">
-            <Sparkles size={16} />
+          <div className="inline-flex items-center gap-2 text-parch font-semibold text-sm">
+            <Palette size={16} aria-hidden="true" />
             <span>{t("aboutSection.title")}</span>
           </div>
           <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
@@ -314,8 +327,8 @@ export default function PresskitPage({ params }: PageProps<"/[locale]">) {
       {/* Bottom Callout Banner */}
       <section className="rounded-2xl border border-primary/20 bg-primary/5 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center md:text-start">
-          <div className="inline-flex items-center gap-2 text-primary font-semibold text-sm">
-            <Sparkles size={16} />
+          <div className="inline-flex items-center gap-2 text-parch font-semibold text-sm">
+            <Palette size={16} aria-hidden="true" />
             <span>{t("bottomCallout.title")}</span>
           </div>
           <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">

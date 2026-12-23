@@ -1,8 +1,26 @@
-const team = [
-  // Founder
+export type TeamGroup = "core" | "other";
+
+export interface TeamMember {
+  name: string;
+  job: string;
+  role: TeamGroup;
+  image: string;
+  links: Array<{
+    mastadon?: string;
+    mastodon?: string;
+    twitter?: string;
+    linkedin?: string;
+    github?: string;
+    website?: string;
+  }>;
+}
+
+const team: TeamMember[] = [
+  // Core Team
   {
     name: "Sohrab Behdani",
     job: "Founder",
+    role: "core",
     image: "https://avatars.githubusercontent.com/u/72007820?v=4",
     links: [
       {
@@ -16,6 +34,7 @@ const team = [
   {
     name: "Parsa",
     job: "Founder",
+    role: "core",
     image: "https://avatars.githubusercontent.com/metantesan",
     links: [
       {
@@ -25,11 +44,47 @@ const team = [
       },
     ],
   },
-
-  // Team Leader
+  {
+    name: "AliReza AsadolahiFard",
+    job: "Team Leader & Core Developer",
+    role: "core",
+    image: "https://avatars.githubusercontent.com/u/283110861?v=4",
+    links: [
+      {
+        github: "https://github.com/alfredafard",
+        twitter: "https://x.com/alfredafard",
+      },
+    ],
+  },
+  {
+    name: "Mohammad Mehdi Azizi",
+    job: "Contributor",
+    role: "core",
+    image: "https://avatars.githubusercontent.com/u/121211931?v=4",
+    links: [
+      {
+        github: "https://github.com/TheGreatAzizi",
+        twitter: "https://x.com/the_azzi",
+        website: "https://theazizi.ir",
+      },
+    ],
+  },
+  {
+    name: "Hamid Reza",
+    job: "Maintainer",
+    role: "core",
+    image: "https://avatars.githubusercontent.com/HRMCA",
+    links: [
+      {
+        mastadon: "https://mas.to/@HRM_CA",
+        github: "https://github.com/HRMCA",
+      },
+    ],
+  },
   {
     name: "Erfan Arabi",
-    job: "Team Leader",
+    job: "Former Team Leader",
+    role: "core",
     image: "https://avatars.githubusercontent.com/ERFouX",
     links: [
       {
@@ -39,23 +94,12 @@ const team = [
       },
     ],
   },
-  // Maintainer
-  {
-    name: "Hamid Reza",
-    job: "Maintainer",
-    image: "https://avatars.githubusercontent.com/HRMCA",
-    links: [
-      {
-        mastadon: "https://mas.to/@HRM_CA",
-        github: "https://github.com/HRMCA",
-      },
-    ],
-  },
 
-  // UI/UX Designer
+  // Other
   {
     name: "Mohammad Arshiya fardinfar",
     job: "UI/UX Designer",
+    role: "other",
     image: "https://avatars.githubusercontent.com/arshiya-shadow",
     links: [
       {
@@ -65,10 +109,10 @@ const team = [
       },
     ],
   },
-  // Frontend Developer
   {
     name: "Mobin Firooz",
     job: "Frontend Developer",
+    role: "other",
     image: "https://avatars.githubusercontent.com/Bravemobin",
     links: [
       {
@@ -77,10 +121,10 @@ const team = [
       },
     ],
   },
-  // Graphic Designer
   {
     name: "AhmadReza Khatamian",
     job: "Graphic Designer",
+    role: "other",
     image: "https://avatars.githubusercontent.com/ahmadreza00000",
     links: [
       {
@@ -89,11 +133,10 @@ const team = [
       },
     ],
   },
-
-  // Graphic/Web Designer
   {
     name: "Ali Lotfi",
     job: "Graphic/Web Designer",
+    role: "other",
     image: "https://avatars.githubusercontent.com/AliLotfi09",
     links: [
       {
@@ -103,11 +146,10 @@ const team = [
       },
     ],
   },
-
-  // Tools Developer
   {
     name: "Aydin Rahbaran",
     job: "Tools Developer",
+    role: "other",
     image: "https://avatars.githubusercontent.com/u/154819637",
     links: [
       {
@@ -120,6 +162,7 @@ const team = [
   {
     name: "Amirhosein Ashkani",
     job: "Software engineer",
+    role: "other",
     image: "https://avatars.githubusercontent.com/u/155793844",
     links: [
       {
@@ -127,10 +170,10 @@ const team = [
       },
     ],
   },
-  // Contributor
   {
     name: "Meshya",
     job: "Contributor",
+    role: "other",
     image: "https://avatars.githubusercontent.com/meshya",
     links: [
       {
@@ -142,33 +185,11 @@ const team = [
   {
     name: "Mehrad Taravati",
     job: "Software Engineer",
+    role: "other",
     image: "https://avatars.githubusercontent.com/u/176372055?v=4",
     links: [
       {
         github: "https://github.com/MehradDraco",
-      },
-    ],
-  },
-  {
-    name: "AliReza AsadolahiFard",
-    job: "Maintainer & Developer",
-    image: "https://avatars.githubusercontent.com/u/283110861?v=4",
-    links: [
-      {
-        github: "https://github.com/alfredafard",
-        twitter: "https://x.com/alfredafard",
-      },
-    ],
-  },
-  {
-    name: "Mohammad Mehdi Azizi",
-    job: "Contributor",
-    image: "https://avatars.githubusercontent.com/u/121211931?v=4",
-    links: [
-      {
-        github: "https://github.com/TheGreatAzizi",
-        twitter: "https://x.com/the_azzi",
-        website: "https://theazizi.ir",
       },
     ],
   },

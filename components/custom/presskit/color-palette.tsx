@@ -6,7 +6,7 @@ import { Check, Copy } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 interface ColorItem {
-  id: string;
+  id: "primary" | "mint" | "blue" | "sky" | "charcoal" | "cloud";
   name: string;
   hex: string;
   rgb: string;
@@ -60,6 +60,7 @@ const BRAND_COLORS: ColorItem[] = [
 
 export default function ColorPalette() {
   const t = useTranslations("PresskitPage.paletteSection");
+  const tLogos = useTranslations("PresskitPage.logosSection");
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
 
   const copyHex = (hex: string) => {
@@ -94,13 +95,13 @@ export default function ColorPalette() {
           {/* Details */}
           <div className="mt-3 space-y-1">
             <span className="text-xs font-semibold text-foreground block truncate">
-              {t(`colors.${color.id}` as any)}
+              {t(`colors.${color.id}`)}
             </span>
             <div className="flex items-center justify-between text-xs font-mono text-muted-foreground">
               <span>{color.hex}</span>
               {copiedHex === color.hex && (
                 <span className="text-[10px] text-green-500 font-sans font-medium">
-                  {useTranslations("PresskitPage.logosSection")("copied")}
+                  {tLogos("copied")}
                 </span>
               )}
             </div>

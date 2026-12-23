@@ -19,11 +19,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const fa = locale === "fa";
+  const title = fa ? "بلاگ پارچ گنو/لینوکس" : "Parch GNU/Linux Blog";
+  const description = fa
+    ? "خبرها، راهنماهای فنی و نوشته‌های جامعه پارچ گنو/لینوکس."
+    : "Release stories, technical guides and community writing from Parch GNU/Linux.";
   return {
-    title: fa ? "بلاگ پارچ گنو/لینوکس" : "Parch GNU/Linux Blog",
-    description: fa
-      ? "خبرها، راهنماهای فنی و نوشته‌های جامعه پارچ گنو/لینوکس."
-      : "Release stories, technical guides and community writing from Parch GNU/Linux.",
+    title,
+    description,
     alternates: {
       canonical: `https://parchlinux.com/${locale}/blog`,
       languages: {
@@ -35,7 +37,24 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       url: `https://parchlinux.com/${locale}/blog`,
-      title: fa ? "بلاگ پارچ گنو/لینوکس" : "Parch GNU/Linux Blog",
+      title,
+      description,
+      siteName: "Parch GNU/Linux",
+      locale: fa ? "fa_IR" : "en_US",
+      images: [
+        {
+          url: "https://parchlinux.com/images/sitep1.webp",
+          width: 2420,
+          height: 1353,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["https://parchlinux.com/images/sitep1.webp"],
     },
   };
 }
@@ -51,7 +70,7 @@ export default async function BlogPage({
   const copy = getBlogCopy(locale);
 
   return (
-    <main className="blog-page pb-12 sm:pb-20">
+    <div className="blog-page pb-12 sm:pb-20">
       <section className="container mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6 sm:pb-14 md:px-8 lg:pt-8">
         <div className="relative mx-auto max-w-5xl text-center">
           <h1 className="text-balance text-[2.5rem] font-extrabold leading-[1.16] tracking-tight sm:text-5xl lg:leading-[1.05]">
@@ -66,6 +85,6 @@ export default async function BlogPage({
       </section>
 
       <BlogExplorer posts={posts} locale={locale} />
-    </main>
+    </div>
   );
 }

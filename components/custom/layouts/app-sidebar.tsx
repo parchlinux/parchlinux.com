@@ -1,251 +1,172 @@
-
 "use client";
 
-import { Button } from "@/components/ui/button";
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  useSidebar,
-} from "@/components/ui/sidebar";
 import {
   BookOpen,
-  Coffee,
-  Github,
-  Menu,
+  Download,
+  Globe,
+  Layers,
   MessagesSquare,
   Newspaper,
-  Sparkles,
   Users,
-  UsersRound,
-  X,
+  ArrowUpRight,
 } from "lucide-react";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
+import { useSidebar } from "@/components/ui/sidebar";
 
 export function AppSidebar() {
   const locale = useLocale();
-  const { toggleSidebar, isMobile, openMobile, setOpenMobile } = useSidebar();
+  const isFa = locale === "fa";
+  const pathname = usePathname();
+  const { isMobile, openMobile, setOpenMobile } = useSidebar();
   const t = useTranslations("AppSidebar");
+
+  const nextLocale = isFa ? "en" : "fa";
+  const cleanPath = pathname ? pathname.replace(/^\/(en|fa)/, "") : "";
+  const switchHref = `/${nextLocale}${cleanPath}`;
+
+  useEffect(() => {
+    if (!openMobile) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenMobile(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [openMobile, setOpenMobile]);
+
+  useEffect(() => {
+    setOpenMobile(false);
+  }, [pathname, setOpenMobile]);
 
   const items = [
     {
+      title: t("download"),
+      url: `/${locale}/download`,
+      icon: Download,
+      out: false,
+    },
+    {
       title: t("features"),
       url: `/${locale}/features`,
-      icon: Sparkles,
+      icon: Layers,
+      out: false,
     },
     {
-      title: t("forum"),
-      url: "https://forum.parchlinux.com/",
-      out: true,
-      icon: MessagesSquare,
-    },
-    {
-      title: t("wiki"),
-      url: "https://wiki.parchlinux.com/",
-      out: true,
+      title: isFa ? "مستندات" : "Documentation",
+      url: `/${locale}/install`,
       icon: BookOpen,
+      out: false,
     },
     {
-      title: t("contributors"),
-      url: `/${locale}/contributors`,
-      icon: Users,
+      title: isFa ? "انجمن" : "Community",
+      url: "https://forum.parchlinux.com/",
+      icon: MessagesSquare,
+      out: true,
     },
     {
       title: t("blog"),
       url: `/${locale}/blog`,
       icon: Newspaper,
+      out: false,
     },
     {
-      title: t("team"),
+      title: isFa ? "تیم" : "Team",
       url: `/${locale}/team`,
-      icon: UsersRound,
-    },
-    {
-      title: t("repo"),
-      url: `/${locale}/repo`,
-      icon: Github,
+      icon: Users,
+      out: false,
     },
   ];
 
-  const closeMenu = () => {
-    if (isMobile) {
-      setOpenMobile(false);
-    } else {
-      toggleSidebar();
-    }
-  };
-
-  if (isMobile) {
-    return (
-      <Sheet open={openMobile} onOpenChange={setOpenMobile}>
-        <SheetContent
-          side="top"
-          className="!fixed !left-1/2 !right-auto !top-0 !h-auto !w-[min(100vw,28rem)] !max-w-[100vw] !-translate-x-1/2 !transform !max-h-[min(78dvh,38rem)] !overflow-y-auto !overscroll-contain !rounded-b-[1.75rem] !border !border-t-0 !border-white/10 !bg-[#101d25]/[0.98] !p-0 !text-white !shadow-[0_24px_70px_rgba(0,0,0,0.42)] !backdrop-blur-2xl !duration-200 data-[state=open]:!animate-in data-[state=open]:!slide-in-from-top-3 data-[state=open]:!fade-in-0 data-[state=closed]:!animate-out data-[state=closed]:!slide-out-to-top-2 data-[state=closed]:!fade-out-0 [&>button]:hidden"
-        >
-          <SheetHeader className="sr-only">
-            <SheetTitle>Parch GNU/Linux</SheetTitle>
-            <SheetDescription>Navigation menu</SheetDescription>
-          </SheetHeader>
-
-          <div className="mx-auto w-full max-w-md px-4 pb-4 pt-3">
-            <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-3">
-              <div className="flex items-center gap-3">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-white/10">
-                  <Menu className="size-5 text-emerald-400" />
-                </div>
-                <span className="text-lg font-semibold tracking-tight">
-                  Parch GNU/Linux
-                </span>
-              </div>
-
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={closeMenu}
-                className="size-10 rounded-xl text-white hover:bg-white/10 hover:text-white"
-                aria-label="Close menu"
-              >
-                <X className="size-5" />
-              </Button>
-            </div>
-
-            <nav className="grid grid-cols-1 gap-1.5">
-              {items.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <Link
-                    key={item.title}
-                    href={item.url}
-                    target={item.out ? "_blank" : undefined}
-                    rel={item.out ? "noopener noreferrer" : undefined}
-                    onClick={closeMenu}
-                    className="group flex min-h-11 items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.035] px-3 py-2 text-sm text-white transition-colors duration-150 hover:border-emerald-400/30 hover:bg-white/[0.08] active:bg-white/[0.12]"
-                  >
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.07] text-emerald-400 transition-colors duration-150 group-hover:bg-emerald-400/15">
-                      <Icon className="size-[18px]" />
-                    </span>
-                    <span className="min-w-0 truncate font-medium">
-                      {item.title}
-                    </span>
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              <Button
-                className="h-12 rounded-xl bg-gradient-to-r from-emerald-400 to-sky-500 font-semibold text-white shadow-md shadow-emerald-500/10 hover:opacity-90"
-                onClick={closeMenu}
-                asChild
-              >
-                <Link href={`/${locale}/download`}>
-                  {t("download")}
-                </Link>
-              </Button>
-
-              <Button
-                className="h-12 rounded-xl border border-white/10 bg-white/[0.07] font-semibold text-white hover:bg-white/[0.12]"
-                onClick={closeMenu}
-                asChild
-              >
-                <Link
-                  href="https://daramet.com/parchlinux"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2"
-                >
-                  {t("donate")}
-                  <Coffee className="size-4" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </SheetContent>
-      </Sheet>
-    );
-  }
+  if (!isMobile) return null;
 
   return (
-    <Sidebar side="right">
-      <SidebarContent className="bg-[#1B3033] dark:bg-[#122022]">
-        <Button
-          variant="ghost"
-          onClick={toggleSidebar}
-          size="icon"
-          className="absolute end-5 top-5 z-50 text-white hover:bg-gray-300 hover:text-black"
-        >
-          <X className="size-6" />
-        </Button>
+    <>
+      {/* Backdrop */}
+      <div
+        aria-hidden="true"
+        onClick={() => setOpenMobile(false)}
+        className={`fixed inset-x-0 top-16 bottom-0 z-40 bg-black/50 backdrop-blur-[2px] transition-opacity duration-200 ${
+          openMobile
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+        }`}
+      />
 
-        <SidebarGroup>
-          <SidebarGroupContent>
-            <SidebarMenu className="mt-28 flex gap-12">
-              {items.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    className="hover:text-muted-foreground"
-                    onClick={toggleSidebar}
-                    asChild
-                  >
-                    <Link
-                      href={item.url}
-                      className="justify-center text-white hover:bg-transparent focus:bg-transparent"
-                      target={item.out ? "_blank" : "_self"}
-                      rel={item.out ? "noopener noreferrer" : undefined}
-                    >
-                      <span className="text-xl">{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
+      {/* Dropdown panel anchored directly below header */}
+      <div
+        role="dialog"
+        aria-modal="false"
+        aria-label={isFa ? "منوی ناوبری" : "Navigation menu"}
+        aria-hidden={!openMobile}
+        className={`fixed inset-x-0 top-16 z-40 origin-top border-b border-border/80 bg-background/95 backdrop-blur-xl shadow-2xl transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          openMobile
+            ? "translate-y-0 opacity-100 pointer-events-auto"
+            : "-translate-y-2 opacity-0 pointer-events-none"
+        }`}
+      >
+        <div className="mx-auto w-full max-w-6xl px-4 py-3 sm:px-6">
+          <nav className="flex flex-col divide-y divide-border/50">
+            {items.map((item) => {
+              const Icon = item.icon;
+              const isActive =
+                !item.out &&
+                (pathname === item.url ||
+                  (item.url !== `/${locale}` &&
+                    pathname?.startsWith(`${item.url}/`)));
 
-            <div className="mt-12 flex flex-col items-center gap-4">
-              <Button
-                className="w-full max-w-80 rounded-full bg-parch py-6 text-base font-medium text-white hover:text-white/80"
-                variant="default"
-                onClick={toggleSidebar}
-                size="lg"
-                asChild
-              >
-                <Link href={`/${locale}/download`}>
-                  {t("download")}
-                </Link>
-              </Button>
-
-              <Button
-                className="w-full max-w-80 rounded-full bg-accent-foreground py-6 text-base font-medium hover:bg-accent-foreground/80"
-                size="lg"
-                onClick={toggleSidebar}
-                asChild
-              >
-                <Link
-                  href="https://daramet.com/parchlinux"
+              return item.out ? (
+                <a
+                  key={item.title}
+                  href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2"
+                  tabIndex={openMobile ? 0 : -1}
+                  onClick={() => setOpenMobile(false)}
+                  className="flex items-center justify-between py-3 px-2 text-sm font-medium text-foreground/90 transition-colors hover:text-parch"
                 >
-                  {t("donate")}
-                  <Coffee className="size-5 text-muted" />
+                  <span className="flex items-center gap-3">
+                    <Icon className="size-4 text-parch shrink-0" aria-hidden="true" />
+                    <span>{item.title}</span>
+                  </span>
+                  <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden="true" />
+                </a>
+              ) : (
+                <Link
+                  key={item.title}
+                  href={item.url}
+                  tabIndex={openMobile ? 0 : -1}
+                  onClick={() => setOpenMobile(false)}
+                  className={`flex items-center justify-between py-3 px-2 text-sm font-medium transition-colors hover:text-parch ${
+                    isActive ? "text-parch" : "text-foreground/90"
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    <Icon className="size-4 text-parch shrink-0" aria-hidden="true" />
+                    <span>{item.title}</span>
+                  </span>
+                  {isActive && (
+                    <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+                  )}
                 </Link>
-              </Button>
-            </div>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
-    </Sidebar>
+              );
+            })}
+          </nav>
+
+          <div className="mt-2 pt-3 border-t border-border/60">
+            <Link
+              href={switchHref}
+              tabIndex={openMobile ? 0 : -1}
+              onClick={() => setOpenMobile(false)}
+              className="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-muted/60 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+            >
+              <Globe className="size-4 text-muted-foreground" aria-hidden="true" />
+              <span>{isFa ? "English" : "فارسی"}</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </>
   );
 }

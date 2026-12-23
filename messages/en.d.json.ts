@@ -4,12 +4,12 @@
 declare const messages: {
   "AnniversaryBanner": {
     "badge": "New Release",
-    "title": "Parch Store 0.4.0 Release",
+    "title": "ParchStore 0.4.0 Release",
     "description": "Parch Doctor maintenance tools, .deb package installer and converter, AppImage management, and full Arabic localization.",
     "cta": "Read release notes"
   },
   "HeadSection": {
-    "title": "We have a <ready>ready-to-go</ready> OS!",
+    "title": "Parch Linux, <ready>ready out of the box</ready>",
     "features": {
       "easyInstallation": "Easy installation",
       "highPerformance": "High-performance",
@@ -17,15 +17,15 @@ declare const messages: {
       "userFriendly": "User-friendly UI",
       "poweredByArch": "Powered by Arch"
     },
-    "description": "ParchLinux, which stands for Persian Arch, is a Linux distribution based on the popular and versatile <arch>Arch Linux</arch>. It aims to provide a streamlined, <userFriendly>user-friendly</userFriendly> experience while maintaining the customizability and <performance>performance</performance> that Arch Linux is known for."
+    "description": "Parch Linux (Persian Arch) is an <arch>Arch-based</arch> distribution built for a <userFriendly>user-friendly</userFriendly> experience with <performance>Btrfs rollbacks</performance>, ParchStore, and full Persian/RTL support."
   },
   "Index": {
     "workTitle": "Do your daily <work>work</work> easily",
-    "workDescription": "Parch comes with the tools you need, a simple installer, the full Arch repositories and a good-looking desktop you can make your own, and it stays fast while you do.",
-    "codingTitle": "<coding>Coding</coding> like a geek",
-    "codingDescription": "Every programming tool you need is in the repositories, and one command installs it.",
+    "workDescription": "Parch comes with the tools you need, a simple installer, the full Arch repositories and a clean desktop you can make your own, and it stays fast while you do.",
+    "codingTitle": "Built for <coding>developers</coding>",
+    "codingDescription": "Every programming toolchain you need is in the Arch repositories, ready to install with a single command.",
     "chooseTitle": "Choose your perfect desktop environment",
-    "chooseDescription": "Parch officially supports three desktops: Plasma, GNOME and XFCE. Use whichever one you are comfortable with.",
+    "chooseDescription": "Parch officially ships KDE Plasma, GNOME, and XFCE editions, plus a Hyprland Release Candidate for tiling Wayland workflows.",
     "updateTitle": "Always stay <update>up to date</update>",
     "updateDescription": "Parch is a rolling release, so new versions of your apps arrive as they come out, and you never reinstall for a new release.",
     "aurTitle": "Now you have <aur>AUR*</aur> power",
@@ -66,7 +66,9 @@ declare const messages: {
         "title": "Product",
         "items": {
           "features": "Features",
-          "download": "Download"
+          "download": "Download",
+          "install": "Install Guide",
+          "privacy": "Privacy Policy"
         }
       },
       "resources": {
@@ -97,7 +99,7 @@ declare const messages: {
     "problemMessage": {
       "line1": "Do you have a problem?",
       "line2": {
-        "part1": "Visit the",
+        "part1": "Visit the ",
         "forum": "Forum",
         "part2": ""
       }
@@ -114,18 +116,18 @@ declare const messages: {
     "size": "Size",
     "buildDate": "Build date",
     "titles": {
-      "kde": "Parch with KDE Desktop",
+      "kde": "Parch with Plasma Desktop",
       "gnome": "Parch with GNOME Desktop",
       "xfce": "Parch with XFCE Desktop",
       "hyprland": "Parch with Hyprland (Release Candidate)",
       "raspberry": "Parch for Raspberry Pi"
     },
     "descriptions": {
-      "kde": "KDE is an international team co-operating on development and distribution of Free, Open Source Software for desktop and portable computing.",
-      "gnome": "GNOME is developed in collaboration with the wider free software community to create a focused, elegant, and user-friendly desktop experience.",
-      "xfce": "XFCE is a lightweight desktop environment for Unix-like operating systems. It aims to be fast and low on system resources, while still being visually appealing and user friendly.",
-      "hyprland": "Hyprland is a dynamic tiling Wayland compositor that provides fluid animations and modern aesthetics without sacrificing performance. Please note that this edition is currently a Release Candidate (Beta). We warmly invite you to test it, share your feedback, and join our community on the Parch Forum at forum.parchlinux.com.",
-      "raspberry": "Raspberry Pi is a series of small single-board computers with the best level software with GNOME depends."
+      "kde": "Best for Windows switchers and power users. Ships KDE Plasma 6 preconfigured with ParchStore, Btrfs snapshot rollbacks, Kernel Manager, and full Persian/RTL support.",
+      "gnome": "Best for a focused, distraction-free Wayland workspace. Includes ParchStore, automatic Btrfs rollbacks, and tuned Persian fonts and keyboard layouts out of the box.",
+      "xfce": "Best for older laptops and low-RAM PCs. Delivers a fast, lightweight desktop with full Arch repository access, ParchStore, and Btrfs rollback safety.",
+      "hyprland": "Best for keyboard-driven Wayland enthusiasts. A dynamic tiling compositor pre-tuned for Parch. Currently a Release Candidate (Beta); share feedback on forum.parchlinux.com.",
+      "raspberry": "Single-board computer build for Raspberry Pi with GNOME."
     },
     "downloadTitles": {
       "x64": "Download for x64",
@@ -150,7 +152,7 @@ declare const messages: {
       "step2Title": "Create Bootable USB",
       "step2Desc": "Flash the image to a USB drive using Ventoy, Balena Etcher, or Rufus.",
       "step3Title": "Boot and Install",
-      "step3Desc": "Boot your computer from the USB and follow the Calamares installer."
+      "step3Desc": "Boot your computer from the USB and follow the Parch Installer."
     },
     "community": {
       "title": "Need Help or Have Feedback?",
@@ -191,7 +193,7 @@ declare const messages: {
     "releaseCandidate": "Release Candidate (Beta)",
     "officialEdition": "Official Edition",
     "copied": "Copied!",
-    "checksum": "Checksum (MD5)",
+    "checksum": "MD5 Checksum (Legacy)",
     "feedbackForum": "Report feedback on Forum"
   },
   "BlogSection": {
@@ -201,6 +203,16 @@ declare const messages: {
     "badge": "Core Community",
     "title": "Meet the Parch Team",
     "subtitle": "The passionate developers, designers, packagers, and maintainers crafting an open and accessible Linux experience.",
+    "sections": {
+      "core": {
+        "title": "Core Team",
+        "subtitle": "Core maintainers guiding the direction and releases of Parch GNU/Linux."
+      },
+      "other": {
+        "title": "Other",
+        "subtitle": "Developers, designers, and contributors helping build and grow Parch."
+      }
+    },
     "contributorsNote": "There are many more people who have contributed to Parch GNU/Linux. A full list of contributors can be <link>found here</link>.",
     "community": {
       "title": "Built with the Community",
@@ -428,7 +440,7 @@ declare const messages: {
       "title": "Parch Flatpak Proxy Mirror",
       "announcement": "Parch Flatpak repository is now live and accessible.",
       "description": "This repository provides a reliable proxy mirror for upstream Flathub, designed to overcome network restrictions and censorship in regions like Iran.",
-      "supportedDistros": "Supported distributions: Any Linux distribution with Flatpak support, including Parch Linux, Arch Linux, Fedora, Ubuntu, Debian, openSUUSE, and Linux Mint",
+      "supportedDistros": "Supported distributions: Any Linux distribution with Flatpak support, including Parch Linux, Arch Linux, Fedora, Ubuntu, Debian, openSUSE, and Linux Mint",
       "steps": {
         "title": "How to Use Flatpak Proxy",
         "step1": {
@@ -470,9 +482,9 @@ declare const messages: {
       "base": "Base",
       "baseValue": "Arch Linux, rolling",
       "desktops": "Desktops",
-      "desktopsValue": "Plasma 6, GNOME, XFCE",
+      "desktopsValue": "Plasma 6, GNOME, XFCE, Hyprland (RC)",
       "installer": "Installer",
-      "installerValue": "Parch Next (Calamares)",
+      "installerValue": "Parch Installer (GTK4 / Rust)",
       "filesystem": "Filesystem",
       "filesystemValue": "Btrfs with snapshots",
       "software": "Software",
@@ -491,9 +503,7 @@ declare const messages: {
       "hardwareTitle": "Drivers and codecs",
       "hardwareDesc": "Hardware drivers, multimedia codecs and power management are installed and set up for you.",
       "snapshotsTitle": "A restore point before every update",
-      "snapshotsDesc": "The installer lays out Btrfs subvolumes (@, @home, @snapshots). A snapshot is taken before and after each update, and if one goes wrong you boot the earlier state from the boot menu.",
-      "persianTitle": "Persian, done properly",
-      "persianDesc": "Persian fonts, a full right-to-left layout, the Jalali calendar, a Persian keyboard and the Firefox fixes are there from the start."
+      "snapshotsDesc": "The installer lays out Btrfs subvolumes (@, @home, @snapshots). A snapshot is taken before and after each update, and if one goes wrong you boot the earlier state from the boot menu."
     },
     "tools": {
       "title": "Tools the Parch team builds",
@@ -509,9 +519,9 @@ declare const messages: {
         "desc": "Install the zen, hardened, LTS or mainline kernel and switch between them. It updates GRUB or systemd-boot on its own, so there is no bootloader file to edit by hand."
       },
       "installer": {
-        "name": "Parch Next",
-        "meta": "Installer",
-        "desc": "A reworked Calamares installer that sets up the Btrfs subvolumes and the snapshot hooks for you."
+        "name": "Parch Installer",
+        "meta": "Rust, GTK4 & libadwaita",
+        "desc": "Parch's native graphical installer built with Rust, GTK4, and libadwaita. Supports wiping a disk, installing alongside another OS, refreshing an existing system, or manual partitioning, with automatic NVIDIA/Nouveau driver handling and GRUB or rEFInd bootloaders."
       },
       "mirrorman": {
         "name": "MirrorMan",
@@ -522,21 +532,11 @@ declare const messages: {
         "name": "GameHub",
         "meta": "Gaming",
         "desc": "Sets up Steam, Heroic, Lutris, Proton and the Wine dependencies in one place, along with GPU tweaks and overlays."
-      },
-      "togo": {
-        "name": "Parch To Go",
-        "meta": "Portable install",
-        "desc": "Turns a USB stick or an external SSD into a full Parch install that keeps your files and settings. It boots on UEFI and legacy BIOS machines, with GNOME, KDE or XFCE."
-      },
-      "totp": {
-        "name": "Login 2FA",
-        "meta": "PAM",
-        "desc": "One-time codes (TOTP) at the desktop login, checked on your own machine through PAM."
       }
     },
     "upcoming": {
       "title": "In development",
-      "subtitle": "Two bigger projects that are not in a release yet.",
+      "subtitle": "Projects and tools actively being built for upcoming Parch releases.",
       "immutable": {
         "name": "Parch Immutable",
         "meta": "parch-bootc, first alpha",
@@ -548,6 +548,21 @@ declare const messages: {
         "meta": "Accessibility",
         "desc": "Speech and a screen reader from the boot menu on, so a blind person can install and use Parch without sighted help. The voice runs fully offline and sends nothing to a server.",
         "link": "About Hamnava"
+      },
+      "wmManager": {
+        "name": "Hyprland & labwc Manager",
+        "meta": "Wayland compositors & shells",
+        "desc": "Manage Hyprland from one place, switch between Hyprland shells, and tweak both Hyprland and labwc down to the finest detail without hunting through config files."
+      },
+      "tweaks": {
+        "name": "Parch Tweaks",
+        "meta": "System, kernel, shell, DNS & Parch MCP",
+        "desc": "A unified control panel for tuning system settings, kernels, shells, DNS configuration, and Parch MCP integration—all from one clean interface."
+      },
+      "windowsTry": {
+        "name": "One-Click Try on Windows",
+        "meta": "Windows preview launcher",
+        "desc": "Boot and test Parch Linux directly from Windows with a single click—no USB flashing, partitioning, or manual virtual machine setup required."
       }
     },
     "compare": {
@@ -570,9 +585,32 @@ declare const messages: {
         "telemetry": "No telemetry, fully open source"
       }
     },
+    "latestTech": {
+      "title": "Using Latest Technologies",
+      "subtitle": "Parch is rolling-release and bleeding-edge, built around modern Linux technologies like zram, Btrfs, and rEFInd.",
+      "note": "Always up to date with the latest stable Linux kernels, graphics stacks, and desktop releases.",
+      "items": {
+        "rolling": {
+          "title": "Rolling & Bleeding-Edge",
+          "desc": "Continuous updates straight from the Arch ecosystem—no major version upgrades or reinstalling every year."
+        },
+        "btrfs": {
+          "title": "Btrfs",
+          "desc": "Modern copy-on-write filesystem with subvolumes, compression, and fast pre/post-update snapshot rollbacks."
+        },
+        "zram": {
+          "title": "zram",
+          "desc": "Compressed in-RAM swap enabled out of the box for smoother multitasking and better responsiveness, especially on lower-RAM systems."
+        },
+        "refind": {
+          "title": "rEFInd",
+          "desc": "Modern UEFI boot manager supported by Parch Installer alongside GRUB, giving you a clean visual boot experience."
+        }
+      }
+    },
     "closing": {
       "title": "Try Parch",
-      "subtitle": "Plasma 6, GNOME or XFCE. Free, open source and built by its community."
+      "subtitle": "Plasma 6, GNOME, XFCE or Hyprland. Free, open source and built by its community."
     }
   }
 };

@@ -1,6 +1,12 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, useCallback } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useSyncExternalStore,
+} from "react";
 
 type Theme = "light" | "dark" | "system";
 
@@ -12,16 +18,33 @@ type ThemeContextValue = {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
+const themeListeners = new Set<() => void>();
+
+function subscribeTheme(listener: () => void) {
+  themeListeners.add(listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    themeListeners.delete(listener);
+    window.removeEventListener("storage", listener);
+  };
+}
+
 function getSystemTheme(): "light" | "dark" {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-function getStoredTheme(): Theme {
+function subscribeSystemTheme(listener: () => void) {
+  const mq = window.matchMedia("(prefers-color-scheme: dark)");
+  mq.addEventListener("change", listener);
+  return () => mq.removeEventListener("change", listener);
+}
+
+function getStoredTheme(fallback: Theme): Theme {
   try {
     const stored = localStorage.getItem("theme");
     if (stored === "light" || stored === "dark" || stored === "system") return stored;
   } catch {}
-  return "system";
+  return fallback;
 }
 
 function applyThemeToDocument(t: Theme) {
@@ -39,39 +62,31 @@ export function ThemeProvider({
   children: React.ReactNode;
   defaultTheme?: Theme;
 }) {
-  const [theme, setThemeState] = useState<Theme>(defaultTheme);
-  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("light");
-  const [mounted, setMounted] = useState(false);
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    () => getStoredTheme(defaultTheme),
+    () => defaultTheme
+  );
 
-  const updateTheme = useCallback((t: Theme) => {
-    applyThemeToDocument(t);
-    setResolvedTheme(t === "system" ? getSystemTheme() : t);
+  const systemTheme = useSyncExternalStore(
+    subscribeSystemTheme,
+    getSystemTheme,
+    () => "light" as const
+  );
+
+  const resolvedTheme: "light" | "dark" = theme === "system" ? systemTheme : theme;
+
+  const setTheme = useCallback((next: Theme) => {
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+    applyThemeToDocument(next);
+    themeListeners.forEach((listener) => listener());
   }, []);
 
-  const setTheme = useCallback((t: Theme) => {
-    setThemeState(t);
-    try {
-      localStorage.setItem("theme", t);
-    } catch {}
-    updateTheme(t);
-  }, [updateTheme]);
-
   useEffect(() => {
-    const stored = getStoredTheme();
-    setThemeState(stored);
-    updateTheme(stored);
-    setMounted(true);
-  }, [updateTheme]);
-
-  useEffect(() => {
-    if (!mounted) return;
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const handler = () => {
-      if (theme === "system") updateTheme("system");
-    };
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, [theme, mounted, updateTheme]);
+    applyThemeToDocument(theme);
+  }, [theme, systemTheme]);
 
   return (
     <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme }}>
@@ -82,6 +97,6 @@ export function ThemeProvider({
 
 export function useTheme() {
   const ctx = useContext(ThemeContext);
-  if (!ctx) throw new Error("useTheme must be used within a ThemeProvider");
+  if (!ctx) throw new Error("useTheme must be used within ThemeProvider");
   return ctx;
 }

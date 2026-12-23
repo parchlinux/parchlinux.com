@@ -10,7 +10,7 @@ import { setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import { use } from "react";
 import type { Metadata } from "next";
-import { Github, BookOpen, ExternalLink, Sparkles } from "lucide-react";
+import { Github, BookOpen, ExternalLink, HeartHandshake } from "lucide-react";
 
 export const dynamic = "force-static";
 
@@ -51,6 +51,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Parch GNU/Linux",
       locale: isFa ? "fa_IR" : "en_US",
       type: "website",
+      images: [
+        {
+          url: "https://parchlinux.com/images/sitep1.webp",
+          width: 2420,
+          height: 1353,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["https://parchlinux.com/images/sitep1.webp"],
     },
   };
 }
@@ -90,7 +104,7 @@ export default function Contributors({ params }: PageProps<"/[locale]">) {
             return (
               <Card
                 key={contributor.name}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/70 bg-card/80 p-4 sm:p-5 backdrop-blur-md transition-all duration-300 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/70 bg-card/80 p-4 sm:p-5 transition-colors duration-200 hover:border-primary/50"
               >
                 <CardContent className="p-0 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3.5 min-w-0">
@@ -110,7 +124,8 @@ export default function Contributors({ params }: PageProps<"/[locale]">) {
                         {contributor.name}
                       </h3>
                       <span
-                        className="text-xs text-muted-foreground font-mono truncate dir-ltr text-start"
+                        dir="ltr"
+                        className="text-xs text-muted-foreground font-mono truncate text-start"
                       >
                         {contributor.id}
                       </span>
@@ -138,8 +153,8 @@ export default function Contributors({ params }: PageProps<"/[locale]">) {
       {/* How to Contribute & Join Section */}
       <section className="rounded-2xl border border-primary/20 bg-primary/5 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center md:text-start">
-          <div className="inline-flex items-center gap-2 text-primary font-semibold text-sm">
-            <Sparkles size={16} />
+          <div className="inline-flex items-center gap-2 text-parch font-semibold text-sm">
+            <HeartHandshake size={16} aria-hidden="true" />
             <span>{t("community.title")}</span>
           </div>
           <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">
@@ -163,7 +178,7 @@ export default function Contributors({ params }: PageProps<"/[locale]">) {
 
           <Button asChild variant="outline" size="lg" className="rounded-xl">
             <Link
-              href={`/${locale}/community-guidelines`}
+              href={`/${locale}/guidelines`}
               className="flex items-center gap-2"
             >
               <BookOpen size={16} />

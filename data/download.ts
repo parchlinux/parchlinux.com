@@ -90,6 +90,28 @@ const downloads: DownloadItem[] = [
       },
     ],
   },
+  {
+    logo: "/logo.svg",
+    title: "lite",
+    description: "lite",
+    image: "/images/download/lite-desktop.webp",
+    hashs: [
+      {
+        version: "x64",
+        hash: "d2ace0665e07853b544ec097f444d6c5d5210847c1e6e42591d2aeeb55f9f7921a4a2b9d285e8e52b7168f4789ef7838a5d4312ec9938808dce2ad4755a4a839",
+      },
+    ],
+    links: [
+      {
+        version: "x64",
+        title: "x64",
+        size: "2.8 GiB",
+        date: "2026-12-23",
+        color: "parch-blue",
+        href: "https://s3.parchlinux.com/release/lite/Parchlinux-lite-2026.12.23.iso",
+      },
+    ],
+  },
 ];
 
 export default downloads;

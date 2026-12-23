@@ -40,8 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? "دانلود پارچ لینوکس | Parch GNU/Linux"
     : "Download Parch Linux | Official ISO Releases";
   const description = isFa
-    ? "دانلود مستقیم آخرین ایمیج‌های نصب پارچ لینوکس برای میزکارهای پلاسما ۶، گنوم، XFCE و هایپرلند با راهنمای بررسی اصالت و پیش‌نیازها."
-    : "Download official Parch Linux ISOs for Plasma 6, GNOME, XFCE, and Hyprland. Includes system requirements, verification steps, and USB creation guide.";
+    ? "دانلود مستقیم آخرین ایمیج‌های نصب پارچ لینوکس برای میزکارهای پلاسما ۶، گنوم، XFCE، هایپرلند و پارچ لایت (labwc) با راهنمای بررسی اصالت و پیش‌نیازها."
+    : "Download official Parch Linux ISOs for Plasma 6, GNOME, XFCE, Hyprland, and Parch Lite (labwc). Includes system requirements, verification steps, and USB creation guide.";
 
   return {
     title,
@@ -88,7 +88,7 @@ export default function Download({ params }: PageProps<"/[locale]">) {
   const t = useTranslations("DownloadPage");
 
   const translatedDownloads = downloads.map((download) => {
-    const key = download.title as "kde" | "gnome" | "xfce" | "hyprland";
+    const key = download.title as "kde" | "gnome" | "xfce" | "hyprland" | "lite";
 
     return {
       ...download,
@@ -172,13 +172,13 @@ export default function Download({ params }: PageProps<"/[locale]">) {
               <div className="rounded-xl border border-border bg-background/70 p-4 space-y-2">
                 <p className="text-xs font-semibold text-foreground">Linux / macOS Terminal</p>
                 <pre className="overflow-x-auto text-xs font-mono text-foreground/90">
-                  <code>{`# Compare output with the card checksum\nmd5sum Parchlinux-*.iso\n\n# Once .sha256 / .sig are published:\nsha256sum -c Parchlinux-*.iso.sha256\ngpg --verify Parchlinux-*.iso.sig Parchlinux-*.iso`}</code>
+                  <code>{`# Compare output with the card checksum\nmd5sum Parchlinux-*.iso\n\n# For Parch Lite (SHA-512):\nsha512sum Parchlinux-lite-*.iso`}</code>
                 </pre>
               </div>
               <div className="rounded-xl border border-border bg-background/70 p-4 space-y-2">
                 <p className="text-xs font-semibold text-foreground">Windows PowerShell</p>
                 <pre className="overflow-x-auto text-xs font-mono text-foreground/90">
-                  <code>{`# Compare Hash output with the card checksum\nGet-FileHash .\\Parchlinux-*.iso -Algorithm MD5\n\n# For SHA-256:\nGet-FileHash .\\Parchlinux-*.iso -Algorithm SHA256`}</code>
+                  <code>{`# Compare Hash output with the card checksum\nGet-FileHash .\\Parchlinux-*.iso -Algorithm MD5\n\n# For Parch Lite (SHA-512):\nGet-FileHash .\\Parchlinux-lite-*.iso -Algorithm SHA512`}</code>
                 </pre>
               </div>
             </div>

@@ -61,6 +61,16 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
           image: "/blog/fa/one-month-in-parch-september-2026/03-parch-hyprland.webp",
           alt: "نمای میزکار Hyprland در پارچ گنو/لینوکس",
         },
+        {
+          id: "lite",
+          label: "Lite (labwc)",
+          badge: "نسخه رسمی",
+          title: "پارچ لایت با کامپوزیتور شناور labwc",
+          description:
+            "سبک، مینیمال و سریع روی Wayland؛ با مصرف رم پایین و همان دسترسی کامل به مخازن Arch و ابزارهای پارچ.",
+          image: "/images/download/lite-desktop.webp",
+          alt: "نمای میزکار Parch Lite با labwc در پارچ گنو/لینوکس",
+        },
       ]
     : [
         {
@@ -102,6 +112,16 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
             "Fast, fluid, and modern tiling desktop built on Wayland for users who love shortcuts, clean workspaces, and deep customization.",
           image: "/blog/en/one-month-in-parch-september-2026/03-parch-hyprland.webp",
           alt: "Parch GNU/Linux Hyprland desktop environment",
+        },
+        {
+          id: "lite",
+          label: "Lite (labwc)",
+          badge: "Official",
+          title: "Minimal Wayland desktop with labwc",
+          description:
+            "Fast, clean, and light on memory—built on the labwc stacking compositor with full Arch repository access and Parch tooling.",
+          image: "/images/download/lite-desktop.webp",
+          alt: "Parch GNU/Linux Lite edition running labwc",
         },
       ];
 

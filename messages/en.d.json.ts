@@ -120,6 +120,7 @@ declare const messages: {
       "gnome": "Parch with GNOME Desktop",
       "xfce": "Parch with XFCE Desktop",
       "hyprland": "Parch with Hyprland (Release Candidate)",
+      "lite": "Parch Lite (labwc)",
       "raspberry": "Parch for Raspberry Pi"
     },
     "descriptions": {
@@ -127,6 +128,7 @@ declare const messages: {
       "gnome": "Best for a focused, distraction-free Wayland workspace. Includes ParchStore, automatic Btrfs rollbacks, and tuned Persian fonts and keyboard layouts out of the box.",
       "xfce": "Best for older laptops and low-RAM PCs. Delivers a fast, lightweight desktop with full Arch repository access, ParchStore, and Btrfs rollback safety.",
       "hyprland": "Best for keyboard-driven Wayland enthusiasts. A dynamic tiling compositor pre-tuned for Parch. Currently a Release Candidate (Beta); share feedback on forum.parchlinux.com.",
+      "lite": "Lightweight Wayland edition built on labwc. Fast, minimal, and gentle on memory—ideal for older PCs, daily laptops, and users who want a clean floating desktop with full Arch repositories.",
       "raspberry": "Single-board computer build for Raspberry Pi with GNOME."
     },
     "downloadTitles": {

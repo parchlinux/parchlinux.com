@@ -1,12 +1,10 @@
-import React from "react";
+import React, { use } from "react";
 import TeamCard from "@/components/custom/team/team-card";
-import team from "@/data/team";
+import team, { type TeamMember } from "@/data/team";
 import Link from "next/link";
 import { routing } from "@/i18n/routing";
-import { Locale } from "next-intl";
+import { Locale, useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { useTranslations } from "next-intl";
-import { use } from "react";
 import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -51,22 +49,42 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Parch GNU/Linux",
       locale: isFa ? "fa_IR" : "en_US",
       type: "website",
+      images: [
+        {
+          url: "https://parchlinux.com/images/sitep1.webp",
+          width: 2420,
+          height: 1353,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["https://parchlinux.com/images/sitep1.webp"],
     },
   };
 }
 
-interface TeamMember {
-  name: string;
-  job: string;
-  image: string;
-  links: Array<{
-    mastadon?: string;
-    mastodon?: string;
-    twitter?: string;
-    linkedin?: string;
-    github?: string;
-    website?: string;
-  }>;
+function renderMemberCard(member: TeamMember) {
+  const links = member.links[0] || {};
+  return (
+    <TeamCard
+      key={member.name}
+      name={member.name}
+      role={member.job}
+      image={member.image}
+      imageAlt={`${member.name} profile picture`}
+      socialLinks={{
+        mastodon: links.mastodon || links.mastadon || "",
+        twitter: links.twitter || "",
+        linkedin: links.linkedin || "",
+        github: links.github || "",
+        website: links.website || "",
+      }}
+    />
+  );
 }
 
 export default function TeamPage({ params }: PageProps<"/[locale]">) {
@@ -74,8 +92,11 @@ export default function TeamPage({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale as Locale);
   const t = useTranslations("TeamPage");
 
+  const coreMembers = team.filter((member) => member.role === "core");
+  const otherMembers = team.filter((member) => member.role === "other");
+
   return (
-    <div className="container mx-auto max-w-7xl lg:px-4 md:px-8 sm:px-6 px-4 py-4 sm:py-8 space-y-10 sm:space-y-12">
+    <div className="container mx-auto max-w-7xl lg:px-4 md:px-8 sm:px-6 px-4 py-4 sm:py-8 space-y-12 sm:space-y-16">
       {/* Clean Hero Title & Subtitle */}
       <section className="text-center max-w-3xl mx-auto pt-2 pb-1 space-y-3">
         <div className="inline-flex items-center gap-1.5">
@@ -94,29 +115,41 @@ export default function TeamPage({ params }: PageProps<"/[locale]">) {
         </p>
       </section>
 
-      {/* Team Grid */}
-      <section>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 items-stretch">
-          {team.map((member: TeamMember) => {
-            const links = member.links[0] || {};
+      {/* Core Team Section */}
+      <section aria-labelledby="core-team-heading" className="space-y-6">
+        <div className="border-b border-border/70 pb-4 space-y-1">
+          <h2
+            id="core-team-heading"
+            className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground"
+          >
+            {t("sections.core.title")}
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            {t("sections.core.subtitle")}
+          </p>
+        </div>
 
-            return (
-              <TeamCard
-                key={member.name}
-                name={member.name}
-                role={member.job}
-                image={member.image}
-                imageAlt={`${member.name} profile picture`}
-                socialLinks={{
-                  mastodon: links.mastodon || links.mastadon || "",
-                  twitter: links.twitter || "",
-                  linkedin: links.linkedin || "",
-                  github: links.github || "",
-                  website: links.website || "",
-                }}
-              />
-            );
-          })}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 items-stretch">
+          {coreMembers.map(renderMemberCard)}
+        </div>
+      </section>
+
+      {/* Other Members Section */}
+      <section aria-labelledby="other-team-heading" className="space-y-6">
+        <div className="border-b border-border/70 pb-4 space-y-1">
+          <h2
+            id="other-team-heading"
+            className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground"
+          >
+            {t("sections.other.title")}
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            {t("sections.other.subtitle")}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 items-stretch">
+          {otherMembers.map(renderMemberCard)}
         </div>
       </section>
 

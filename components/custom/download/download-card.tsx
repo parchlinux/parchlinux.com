@@ -85,7 +85,7 @@ const DownloadCard = ({
                       <span className="shrink-0 text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded bg-primary/10 text-parch">
                         {hashItem.version}
                       </span>
-                      <code className="text-xs font-mono text-foreground/90 truncate dir-ltr text-left">
+                      <code dir="ltr" className="text-xs font-mono text-foreground/90 truncate text-left">
                         {hashItem.hash}
                       </code>
                     </div>

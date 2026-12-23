@@ -1,9 +1,5 @@
 import type { DownloadItem } from "@/types";
 
-function formatDate(dateString: string): string {
-  return dateString;
-}
-
 const downloads: DownloadItem[] = [
   {
     logo: "/images/download/kde.png",
@@ -21,7 +17,7 @@ const downloads: DownloadItem[] = [
         version: "x64",
         title: "x64",
         size: "3.4 GiB",
-        date: formatDate("2026-07-08"),
+        date: "2026-07-08",
         color: "parch-blue",
         href: "https://mirror.parchlinux.ir/plasma/Parchlinux-plasma-latest.iso",
       },
@@ -43,7 +39,7 @@ const downloads: DownloadItem[] = [
         version: "x64",
         title: "x64",
         size: "2.8 GiB",
-        date: formatDate("2026-07-08"),
+        date: "2026-07-08",
         color: "parch-blue",
         href: "https://mirror.parchlinux.ir/gnome/Parchlinux-gnome-latest.iso",
       },
@@ -65,7 +61,7 @@ const downloads: DownloadItem[] = [
         version: "x64",
         title: "x64",
         size: "2.8 GiB",
-        date: formatDate("2026-07-09"),
+        date: "2026-07-09",
         color: "parch-blue",
         href: "https://mirror.parchlinux.ir/XFCE/Parchlinux-XFCE-latest.iso",
       },
@@ -88,7 +84,7 @@ const downloads: DownloadItem[] = [
         version: "x64",
         title: "x64",
         size: "3.3 GiB",
-        date: formatDate("2026-10-01"),
+        date: "2026-10-01",
         color: "parch-blue",
         href: "https://mirror.parchlinux.ir/hyprland/Parchlinux-hyprland-latest.iso",
       },

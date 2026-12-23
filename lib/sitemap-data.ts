@@ -21,6 +21,22 @@ export const BLOG_TRANSLATION_MAP: Record<string, { en?: string; fa?: string }> 
     en: "this-month-in-parch-parch-in-motion",
     fa: "this-month-in-parch-parch-in-motion",
   },
+  "download-more-ram": {
+    en: "download-more-ram",
+    fa: "download-more-ram",
+  },
+  "one-month-in-parch-september-2026": {
+    en: "one-month-in-parch-september-2026",
+    fa: "one-month-in-parch-september-2026",
+  },
+  "pastor-0-3-2-release": {
+    en: "pastor-0-3-2-release",
+    fa: "pastor-0-3-2-release",
+  },
+  "pastor-0-4-0-release": {
+    en: "pastor-0-4-0-release",
+    fa: "pastor-0-4-0-release",
+  },
   "parch-accessibility": {
     en: "a-linux-distribution-that-leaves-no-one-behind",
     fa: "parch-accessibility",
@@ -125,6 +141,15 @@ export function getAllSitemapRoutes(): MetadataRoute.Sitemap {
   return [...getStaticPageRoutes(), ...getBlogArticleRoutes()];
 }
 
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
 export function renderSitemapXml(routes: MetadataRoute.Sitemap): string {
   const urlTags = routes
     .map((route) => {
@@ -132,7 +157,7 @@ export function renderSitemapXml(routes: MetadataRoute.Sitemap): string {
         ? Object.entries(route.alternates.languages)
             .map(
               ([lang, href]) =>
-                `  <xhtml:link rel="alternate" hreflang="${lang}" href="${href}" />`
+                `  <xhtml:link rel="alternate" hreflang="${escapeXml(lang)}" href="${escapeXml(String(href))}" />`
             )
             .join("\n")
         : "";
@@ -149,7 +174,7 @@ export function renderSitemapXml(routes: MetadataRoute.Sitemap): string {
 
       return [
         "<url>",
-        `  <loc>${route.url}</loc>`,
+        `  <loc>${escapeXml(route.url)}</loc>`,
         alternatesTags,
         lastmod,
         changefreq,
@@ -177,7 +202,7 @@ export function renderSitemapIndexXml(
         : "";
       return [
         "<sitemap>",
-        `  <loc>${s.url}</loc>`,
+        `  <loc>${escapeXml(s.url)}</loc>`,
         lastmod,
         "</sitemap>",
       ]

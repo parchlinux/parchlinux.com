@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : "Download Parch Linux | Official ISO Releases";
   const description = isFa
     ? "دانلود مستقیم آخرین ایمیج‌های نصب پارچ لینوکس برای میزکارهای پلاسما ۶، گنوم، XFCE و هایپرلند با راهنمای بررسی اصالت و پیش‌نیازها."
-    : "Download official Parch Linux ISOs for KDE Plasma 6, GNOME, XFCE, and Hyprland. Includes system requirements, verification steps, and USB creation guide.";
+    : "Download official Parch Linux ISOs for Plasma 6, GNOME, XFCE, and Hyprland. Includes system requirements, verification steps, and USB creation guide.";
 
   return {
     title,
@@ -64,8 +64,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: "https://parchlinux.com/images/sitep1.webp",
-          width: 1200,
-          height: 675,
+          width: 2420,
+          height: 1353,
           alt: isFa ? "دانلود پارچ لینوکس" : "Download Parch Linux",
         },
       ],
@@ -88,15 +88,15 @@ export default function Download({ params }: PageProps<"/[locale]">) {
   const t = useTranslations("DownloadPage");
 
   const translatedDownloads = downloads.map((download) => {
-    const key = download.title;
+    const key = download.title as "kde" | "gnome" | "xfce" | "hyprland";
 
     return {
       ...download,
-      title: t(`titles.${key}` as any),
-      description: t(`descriptions.${key}` as any),
+      title: t(`titles.${key}`),
+      description: t(`descriptions.${key}`),
       links: download.links.map((link) => ({
         ...link,
-        title: t(`downloadTitles.${link.version.toLowerCase()}` as any),
+        title: t(`downloadTitles.${link.version.toLowerCase() as "x64"}`),
       })),
     };
   });

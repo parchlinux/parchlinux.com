@@ -87,6 +87,12 @@ export default async function BlogPostPage({
     })
     .slice(0, 3);
 
+  const imageUrl = post.image
+    ? post.image.startsWith("http")
+      ? post.image
+      : `https://parchlinux.com${post.image.startsWith("/") ? "" : "/"}${post.image}`
+    : undefined;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -97,7 +103,7 @@ export default async function BlogPostPage({
     author: { "@type": "Organization", name: post.author },
     publisher: { "@type": "Organization", name: "Parch GNU/Linux" },
     mainEntityOfPage: `https://parchlinux.com/${locale}/blog/${post.slug}`,
-    image: post.image ? [post.image] : undefined,
+    image: imageUrl ? [imageUrl] : undefined,
     keywords: post.tags.join(", "),
     inLanguage: locale === "fa" ? "fa-IR" : "en-US",
   };

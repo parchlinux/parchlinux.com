@@ -8,8 +8,6 @@ import {
   ChevronDown,
   Cpu,
   Gamepad2,
-  HardDriveDownload,
-  Lock,
   Newspaper,
   RotateCcw,
   ShoppingBag,
@@ -43,8 +41,8 @@ export default function HomeHighlights({ locale, posts }: HomeHighlightsProps) {
         },
         {
           icon: Gamepad2,
-          title: "GameHub، Parch To Go و TOTP 2FA",
-          desc: "بهینه‌سازی بازی‌ها، همگام‌سازی موبایل، و احراز هویت دو مرحله‌ای آفلاین PAM TOTP بدون وابستگی به ابر.",
+          title: "گیم‌هاب (GameHub)",
+          desc: "راه‌اندازی استیم، هروئیک، لوتریس، پروتون و تنظیمات گرافیک برای بازی در یک ابزار یکپارچه.",
         },
       ]
     : [
@@ -65,14 +63,14 @@ export default function HomeHighlights({ locale, posts }: HomeHighlightsProps) {
         },
         {
           icon: Gamepad2,
-          title: "GameHub, Parch To Go & Local 2FA",
-          desc: "Integrated gaming utilities, mobile device integration, and offline PAM TOTP two-factor authentication.",
+          title: "GameHub",
+          desc: "Integrated gaming utilities for Steam, Heroic, Lutris, Proton, and GPU optimizations.",
         },
       ];
 
   const comparison = isFa
     ? [
-        { feature: "نصب‌کننده گرافیکی (Calamares)", parch: "آماده روی ISO", arch: "نصب دستی با ترمینال" },
+        { feature: "نصب‌کننده گرافیکی (Parch Installer)", parch: "آماده روی ISO", arch: "نصب دستی با ترمینال" },
         { feature: "پارتیشن‌بندی Btrfs و اسنپ‌شات", parch: "پیکربندی خودکار", arch: "نیازمند تنظیم دستی" },
         { feature: "مدیریت نرم‌افزار گرافیکی", parch: "ParchStore (Arch/AUR/Flatpak/.deb)", arch: "فقط CLI (pacman)" },
         { feature: "تغییر کرنل و آینه‌ها", parch: "ابزار گرافیکی + MirrorMan", arch: "تنظیم دستی" },
@@ -80,7 +78,7 @@ export default function HomeHighlights({ locale, posts }: HomeHighlightsProps) {
         { feature: "تله‌متری و پایش کاربر", parch: "صفر (بدون تله‌متری)", arch: "صفر (بدون تله‌متری)" },
       ]
     : [
-        { feature: "Graphical Installer (Calamares)", parch: "Included on ISO", arch: "Manual CLI install" },
+        { feature: "Graphical Installer (Parch Installer)", parch: "Included on ISO", arch: "Manual CLI install" },
         { feature: "Btrfs Subvolumes & Rollbacks", parch: "Preconfigured", arch: "Manual setup" },
         { feature: "Graphical App Store", parch: "ParchStore (Arch/AUR/Flathub/.deb)", arch: "CLI only (pacman)" },
         { feature: "Kernel Switching & Mirror Ranking", parch: "1-Click + MirrorMan", arch: "Manual config" },
@@ -96,7 +94,7 @@ export default function HomeHighlights({ locale, posts }: HomeHighlightsProps) {
         },
         {
           q: "آیا نصب در کنار ویندوز (Dual Boot) پشتیبانی می‌شود؟",
-          a: "بله. نصاب گرافیکی Calamares امکان نصب کنار سیستم‌عامل فعلی یا پارتیشن‌بندی دستی را دارد. پیش از شروع تنها Secure Boot را در UEFI غیرفعال کنید.",
+          a: "بله. نصاب گرافیکی Parch Installer امکان نصب کنار سیستم‌عامل فعلی یا پارتیشن‌بندی دستی را دارد. پیش از شروع تنها Secure Boot را در UEFI غیرفعال کنید.",
         },
         {
           q: "کارت گرافیک NVIDIA و Wayland چطور کار می‌کنند؟",
@@ -114,7 +112,7 @@ export default function HomeHighlights({ locale, posts }: HomeHighlightsProps) {
         },
         {
           q: "Does Parch support dual-booting alongside Windows?",
-          a: "Yes. The Calamares installer supports installing alongside an existing OS or manual partitioning. Disable Secure Boot in UEFI settings before booting the Live USB.",
+          a: "Yes. Parch Installer supports installing alongside an existing OS or manual partitioning. Disable Secure Boot in UEFI settings before booting the Live USB.",
         },
         {
           q: "How does NVIDIA work with Wayland?",

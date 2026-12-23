@@ -58,6 +58,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Parch GNU/Linux",
       locale: isFa ? "fa_IR" : "en_US",
       type: "website",
+      images: [
+        {
+          url: "https://parchlinux.com/images/sitep1.webp",
+          width: 2420,
+          height: 1353,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["https://parchlinux.com/images/sitep1.webp"],
     },
   };
 }
@@ -106,8 +120,8 @@ export default function PresskitPage({ params }: PageProps<"/[locale]">) {
     },
   ];
 
-  const dos = [0, 1, 2, 3].map((i) => t(`rulesSection.dos.${i}` as any));
-  const donts = [0, 1, 2, 3].map((i) => t(`rulesSection.donts.${i}` as any));
+  const dos = ([0, 1, 2, 3] as const).map((i) => t(`rulesSection.dos.${i}`));
+  const donts = ([0, 1, 2, 3] as const).map((i) => t(`rulesSection.donts.${i}`));
 
   return (
     <div className="container mx-auto max-w-7xl lg:px-4 md:px-8 sm:px-6 px-4 py-4 sm:py-8 space-y-12 sm:space-y-14">

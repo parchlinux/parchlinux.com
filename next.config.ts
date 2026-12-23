@@ -81,6 +81,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/:locale(en|fa)/community-guidelines",
+        destination: "/:locale/guidelines",
+        permanent: true,
+      },
+      {
         source: "/fa/blog/a-linux-distribution-that-leaves-no-one-behind",
         destination: "/fa/blog/parch-accessibility",
         permanent: true,

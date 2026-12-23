@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import {
   HeartHandshake,

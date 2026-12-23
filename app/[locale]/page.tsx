@@ -172,7 +172,7 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
             >
               {isFa
                 ? "قدرت آرچ لینوکس، بدون تنظیمات طولانی و نگرانی از آپدیت"
-                : "Arch power without the 3-hour setup or update anxiety"}
+                : "Rock-solid, all-rounder GNU/Linux distribution"}
             </h1>
 
             <p
@@ -182,7 +182,7 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
             >
               {isFa
                 ? "یک توزیع غلتان و بدون تله‌متری با اسنپ‌شات‌های خودکار Btrfs، پارچ‌استور و پشتیبانی فارسی و عربی که از همان بوت اول درست و تمیز کار می‌کند."
-                : "A zero-telemetry rolling-release Linux distribution with automatic Btrfs rollbacks, ParchStore, and Persian and Arabic RTL that actually look right from boot one."}
+                : "Focused on a solid experience with user-friendliness as the main goal, featuring Parch apps and built on Arch Linux."}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -224,27 +224,30 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
                 />
               </div>
             </div>
-            <div className="mt-3 flex items-center justify-between px-1 text-xs text-muted-foreground">
-              <span>{isFa ? "میزکار KDE Plasma 6" : "KDE Plasma 6 Desktop"}</span>
-              <span>{isFa ? "پایه Arch • بدون تله‌متری" : "Arch-based • Zero telemetry"}</span>
+            <div className="mt-3 flex items-center px-1 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5">
+                <Image
+                  src="/logo.svg"
+                  width={14}
+                  height={14}
+                  alt=""
+                  aria-hidden="true"
+                  className="size-3.5 shrink-0"
+                />
+                <span>{isFa ? "میزکار KDE Plasma 6" : "KDE Plasma 6 Desktop"}</span>
+              </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Low-Friction Edition Picker */}
-      <EditionPicker locale={locale} />
-
-      {/* 3. Authentic Desktop Showcase */}
-      <DesktopShowcase locale={locale} />
-
-      {/* 4. Why People Stay on Parch (Real Tools, Plain Language) */}
+      {/* 2. Why People Stay on Parch (Real Tools, Plain Language) */}
       <section aria-labelledby="stay-heading" className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
           <h2 id="stay-heading" className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
             {isFa
-              ? "چرا کاربران روی پارچ می‌مانند"
-              : "Why people stay on Parch"}
+              ? "چرا پارچ؟"
+              : "Why Parch?"}
           </h2>
           <p className={`text-sm sm:text-base text-muted-foreground ${isFa ? "leading-[1.8]" : "leading-relaxed"}`}>
             {isFa
@@ -256,10 +259,36 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
               href={`/${locale}/features`}
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-parch hover:underline"
             >
-              <span>{isFa ? "مقایسه کامل پارچ با آرچ خام" : "Compare Parch vs. stock Arch"}</span>
+              <span>{isFa ? "لیست قابلیت‌ها و امکانات" : "Explore all features & capabilities"}</span>
               <ArrowIcon className="size-4" aria-hidden="true" />
             </Link>
           </div>
+          <Link
+            href={`/${locale}/blog/pastor-0-4-0-release`}
+            className="group block pt-3"
+          >
+            <div className="overflow-hidden rounded-2xl border border-border bg-card p-1.5 transition-colors group-hover:border-primary/50">
+              <div className="overflow-hidden rounded-xl border border-border/60">
+                <Image
+                  src="/blog/en/pastor-0-4-0-release/cover.png"
+                  alt={
+                    isFa
+                      ? "نمای نرم‌افزار فروشگاه پارچ (پاستور) نسخه ۰.۴.۰"
+                      : "Parch Store (Pastor) 0.4.0 interface preview"
+                  }
+                  width={1280}
+                  height={720}
+                  quality={75}
+                  sizes="(max-width: 1024px) 100vw, 440px"
+                  className="w-full h-auto object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+                />
+              </div>
+            </div>
+            <div className="mt-2.5 flex items-center justify-between px-1 text-xs text-muted-foreground">
+              <span>{isFa ? "فروشگاه پارچ (پاستور)" : "Parch Store (Pastor)"}</span>
+              <span className="font-mono">{isFa ? "نسخه ۰.۴.۰" : "v0.4.0"}</span>
+            </div>
+          </Link>
         </div>
 
         <div className="lg:col-span-7 divide-y divide-border border-t border-b border-border">
@@ -283,6 +312,12 @@ export default async function IndexPage({ params }: PageProps<"/[locale]">) {
           })}
         </div>
       </section>
+
+      {/* 3. Authentic Desktop Showcase */}
+      <DesktopShowcase locale={locale} />
+
+      {/* 4. Low-Friction Edition Picker */}
+      <EditionPicker locale={locale} />
 
       {/* 5. Ecosystem */}
       <section aria-labelledby="ecosystem-heading" className="space-y-6">

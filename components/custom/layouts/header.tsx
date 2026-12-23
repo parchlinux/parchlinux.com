@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Globe, Menu } from "lucide-react";
+import { Globe, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -14,7 +14,7 @@ export default function Header() {
   const locale = useLocale();
   const isFa = locale === "fa";
   const pathname = usePathname();
-  const { isMobile, toggleSidebar } = useSidebar();
+  const { isMobile, openMobile, toggleSidebar } = useSidebar();
   const t = useTranslations("Header");
 
   const nextLocale = isFa ? "en" : "fa";
@@ -38,6 +38,7 @@ export default function Header() {
     { href: `/${locale}/install`, label: isFa ? "مستندات" : "Documentation", external: false },
     { href: "https://forum.parchlinux.com/", label: isFa ? "انجمن" : "Community", external: true },
     { href: `/${locale}/blog`, label: t("blog"), external: false },
+    { href: `/${locale}/team`, label: isFa ? "تیم" : "Team", external: false },
   ];
 
   return (
@@ -118,10 +119,23 @@ export default function Header() {
               variant="ghost"
               size="icon"
               onClick={toggleSidebar}
-              aria-label={isFa ? "باز کردن منو" : "Open navigation menu"}
-              className="size-11 rounded-lg transition-colors hover:bg-muted"
+              aria-expanded={openMobile}
+              aria-label={
+                openMobile
+                  ? isFa
+                    ? "بستن منو"
+                    : "Close navigation menu"
+                  : isFa
+                    ? "باز کردن منو"
+                    : "Open navigation menu"
+              }
+              className="size-10 rounded-lg transition-colors hover:bg-muted"
             >
-              <Menu className="size-5" aria-hidden="true" />
+              {openMobile ? (
+                <X className="size-5" aria-hidden="true" />
+              ) : (
+                <Menu className="size-5" aria-hidden="true" />
+              )}
             </Button>
           </div>
         ) : (

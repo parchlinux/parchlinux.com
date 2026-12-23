@@ -22,7 +22,7 @@
 - `/en` — Homepage (overview, desktop presentation, key differentiators, editions, ecosystem, latest blog posts, community links)
 - `/en/download` — Official ISO downloads, checksums, verification commands, system requirements, and quick-start steps
 - `/en/features` — Detailed system specifications, first-boot setup, Parch tools, and Parch vs. Arch comparison
-- `/en/install` — Step-by-step installation guide (USB creation with Ventoy/Rufus/Etcher/dd, UEFI/Secure Boot, Calamares, Btrfs, first update)
+- `/en/install` — Step-by-step installation guide (USB creation with Ventoy/Rufus/Etcher/dd, UEFI/Secure Boot, Parch Installer, Btrfs, first update)
 - `/en/repo` — Pacman repositories (`world` and `void`) and Flathub proxy mirror instructions
 - `/en/blog` — Official blog, release notes, and announcements (`/en/blog/rss.xml` for RSS)
 - `/en/team` — Project maintainers, founders, and designers
@@ -68,13 +68,12 @@ Verify current links and checksums at https://parchlinux.com/en/download before 
 
 ## 4. Key Parch Engineering & Tools
 
-- **Calamares Graphical Installer**: Preconfigured guided installation with dual-boot and manual partitioning support.
+- **Parch Installer (parch-installer)**: Native Rust, GTK4 & libadwaita graphical installer with dual-boot, disk refresh, and manual partitioning support.
 - **Automatic Btrfs Snapshots**: Pre- and post-update Btrfs subvolume snapshots so users can roll back from the boot menu if a rolling update causes issues.
 - **ParchStore**: Native graphical software center supporting official Arch repositories, AUR, Flathub, `.deb` package conversion/installation, and AppImage management.
 - **Parch Kernel Manager**: One-click switching between standard, LTS, and Zen Linux kernels.
 - **MirrorMan**: Rust-based mirror ranking utility.
-- **Parch GameHub & Parch To Go**: Gaming utilities and mobile device integration.
-- **Local PAM TOTP 2FA**: Offline two-factor authentication without cloud dependencies.
+- **Parch GameHub**: Integrated gaming utilities for Steam, Heroic, Lutris, Proton, and GPU tweaks.
 - **Persian/RTL & Project Hamnava**: Out-of-the-box Persian fonts, RTL layout, Jalali calendar, and Project Hamnava for offline screen-reader accessible installation for blind and low-vision users.
 - **Zero Telemetry**: No OS telemetry, usage profiling, or crash reporting.
 

@@ -61,7 +61,7 @@ const DownloadCard = ({
 
         {/* Description & Desktop Preview */}
         <div className="flex flex-col sm:flex-row rtl:sm:flex-row-reverse items-center sm:items-start gap-5 my-4 flex-1">
-          <div className="flex-1 flex flex-col justify-between space-y-4 w-full h-full">
+          <div className="flex-1 min-w-0 flex flex-col justify-between space-y-4 w-full h-full">
             <p className="text-sm text-muted-foreground leading-relaxed">
               {description}
             </p>
@@ -69,7 +69,7 @@ const DownloadCard = ({
             {/* Checksums */}
             <div className="space-y-1.5 pt-1">
               <span className="text-xs font-medium text-muted-foreground">
-                {t("checksum")}
+                {hashs.some((h) => h.hash.length === 128) ? "SHA-512 Checksum" : t("checksum")}
               </span>
               <div className="space-y-2">
                 {hashs.map((hashItem) => (

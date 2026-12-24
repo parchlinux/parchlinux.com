@@ -61,6 +61,16 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
           image: "/blog/fa/one-month-in-parch-september-2026/03-parch-hyprland.webp",
           alt: "نمای میزکار Hyprland در پارچ گنو/لینوکس",
         },
+        {
+          id: "lite",
+          label: "Lite",
+          badge: "نسخه رسمی",
+          title: "مناسب سیستم های ضعیف",
+          description:
+            "محیط labwc با noctalia , مناسب سیستم های ضعیف با ۴ گیگابایت رم و منابع کم, اولین نسخه ی پارچ با نصاب جدید پارچ.",
+          image: "/images/download/lite-desktop.webp",
+          alt: "نمای میزکار Parch Lite با labwc در پارچ گنو/لینوکس",
+        },
       ]
     : [
         {
@@ -102,6 +112,16 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
             "Fast, fluid, and modern tiling desktop built on Wayland for users who love shortcuts, clean workspaces, and deep customization.",
           image: "/blog/en/one-month-in-parch-september-2026/03-parch-hyprland.webp",
           alt: "Parch GNU/Linux Hyprland desktop environment",
+        },
+        {
+          id: "lite",
+          label: "Lite",
+          badge: "Official",
+          title: "Minimal Wayland desktop with labwc",
+          description:
+            "Labwc compositor with noctalia shell , Most suited for low end systems with 4g ram and low resources , first parch release with all-new Parch Installer",
+          image: "/images/download/lite-desktop.webp",
+          alt: "Parch GNU/Linux Lite edition running labwc",
         },
       ];
 

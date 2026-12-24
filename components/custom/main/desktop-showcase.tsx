@@ -67,7 +67,7 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
           badge: "نسخه رسمی",
           title: "پارچ لایت با کامپوزیتور شناور labwc",
           description:
-            "سبک، مینیمال و سریع روی Wayland؛ با مصرف رم پایین و همان دسترسی کامل به مخازن Arch و ابزارهای پارچ.",
+            "سبک، مینیمال و سریع روی Wayland؛ همراه با نصاب جدید پارچ، مصرف رم زیر ۱ گیگابایت و همان دسترسی کامل به مخازن Arch و ابزارهای پارچ.",
           image: "/images/download/lite-desktop.webp",
           alt: "نمای میزکار Parch Lite با labwc در پارچ گنو/لینوکس",
         },
@@ -119,7 +119,7 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
           badge: "Official",
           title: "Minimal Wayland desktop with labwc",
           description:
-            "Fast, clean, and light on memory—built on the labwc stacking compositor with full Arch repository access and Parch tooling.",
+            "Fast, clean, and uses under 1 GB of RAM—built on the labwc stacking compositor with the new installer, full Arch repository access, and Parch tooling.",
           image: "/images/download/lite-desktop.webp",
           alt: "Parch GNU/Linux Lite edition running labwc",
         },

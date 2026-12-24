@@ -137,18 +137,27 @@ export default function Download({ params }: PageProps<"/[locale]">) {
       {/* Editions Grid */}
       <section id="all-editions" className="scroll-mt-24" aria-label={isFa ? "نسخه‌های قابل دانلود" : "Downloadable editions"}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-          {translatedDownloads.map((download) => (
-            <DownloadCard
-              key={download.logo}
-              logo={download.logo}
-              title={download.title}
-              description={download.description}
-              image={download.image}
-              isRC={download.isRC}
-              hashs={download.hashs}
-              links={download.links}
-            />
-          ))}
+          {translatedDownloads.map((download, index) => {
+            const isOrphanLast =
+              translatedDownloads.length % 2 === 1 &&
+              index === translatedDownloads.length - 1;
+            return (
+              <div
+                key={download.logo}
+                className={isOrphanLast ? "lg:col-span-2" : undefined}
+              >
+                <DownloadCard
+                  logo={download.logo}
+                  title={download.title}
+                  description={download.description}
+                  image={download.image}
+                  isRC={download.isRC}
+                  hashs={download.hashs}
+                  links={download.links}
+                />
+              </div>
+            );
+          })}
         </div>
       </section>
 

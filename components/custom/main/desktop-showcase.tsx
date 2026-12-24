@@ -63,7 +63,7 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
         },
         {
           id: "lite",
-          label: "Lite (labwc)",
+          label: "Lite",
           badge: "نسخه رسمی",
           title: "مناسب سیستم های ضعیف",
           description:
@@ -115,7 +115,7 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
         },
         {
           id: "lite",
-          label: "Lite (labwc)",
+          label: "Lite",
           badge: "Official",
           title: "Minimal Wayland desktop with labwc",
           description:

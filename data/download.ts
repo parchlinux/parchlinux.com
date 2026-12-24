@@ -91,10 +91,10 @@ const downloads: DownloadItem[] = [
     ],
   },
   {
-    logo: "/logo.svg",
+    logo: "/images/download/labwc.svg",
     title: "lite",
     description: "lite",
-    image: "/images/download/lite-desktop.webp",
+    image: "/images/download/lite-desktop.png",
     hashs: [
       {
         version: "x64",

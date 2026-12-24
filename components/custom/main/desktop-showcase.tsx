@@ -65,9 +65,9 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
           id: "lite",
           label: "Lite (labwc)",
           badge: "نسخه رسمی",
-          title: "پارچ لایت با کامپوزیتور شناور labwc",
+          title: "مناسب سیستم های ضعیف",
           description:
-            "سبک، مینیمال و سریع روی Wayland؛ همراه با نصاب جدید پارچ، مصرف رم زیر ۱ گیگابایت و همان دسترسی کامل به مخازن Arch و ابزارهای پارچ.",
+            "محیط labwc با noctalia , مناسب سیستم های ضعیف با ۴ گیگابایت رم و منابع کم, اولین نسخه ی پارچ با نصاب جدید پارچ.",
           image: "/images/download/lite-desktop.webp",
           alt: "نمای میزکار Parch Lite با labwc در پارچ گنو/لینوکس",
         },
@@ -119,7 +119,7 @@ export default function DesktopShowcase({ locale }: { locale: string }) {
           badge: "Official",
           title: "Minimal Wayland desktop with labwc",
           description:
-            "Fast, clean, and uses under 1 GB of RAM—built on the labwc stacking compositor with the new installer, full Arch repository access, and Parch tooling.",
+            "Labwc compositor with noctalia shell , Most suited for low end systems with 4g ram and low resources , first parch release with all-new Parch Installer",
           image: "/images/download/lite-desktop.webp",
           alt: "Parch GNU/Linux Lite edition running labwc",
         },

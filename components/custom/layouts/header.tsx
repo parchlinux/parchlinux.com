@@ -34,6 +34,7 @@ export default function Header() {
 
   const navLinks = [
     { href: `/${locale}/download`, label: t("download"), external: false },
+    { href: `/${locale}/directory`, label: isFa ? "فهرست فایل‌ها" : "File directory", external: false },
     { href: `/${locale}/features`, label: t("features"), external: false },
     { href: `/${locale}/install`, label: isFa ? "مستندات" : "Documentation", external: false },
     { href: "https://forum.parchlinux.com/", label: isFa ? "انجمن" : "Community", external: true },
@@ -72,7 +73,7 @@ export default function Header() {
             className="block dark:hidden shrink-0"
           />
           <span
-            className={`overflow-hidden whitespace-nowrap text-base font-semibold tracking-tight transition-all duration-200 ${
+            className={`overflow-hidden whitespace-nowrap text-base font-semibold tracking-tight transition-all duration-200 md:max-lg:sr-only ${
               isScrolled ? "max-w-0 opacity-0" : "max-w-48 opacity-100"
             }`}
           >
@@ -82,7 +83,7 @@ export default function Header() {
 
         <nav
           aria-label={isFa ? "منوی اصلی" : "Primary navigation"}
-          className="hidden items-center gap-7 md:flex"
+          className="hidden items-center gap-3 md:flex lg:gap-6"
         >
           {navLinks.map((item) =>
             item.external ? (

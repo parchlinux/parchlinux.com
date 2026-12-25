@@ -145,6 +145,9 @@ Server = https://mirror.parchlinux.ir/$repo/$arch
 
           {/* Quick Jump Bar */}
           <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
+            <Button variant="outline" size="sm" className="rounded-full" asChild>
+              <a href={`/${locale}/directory/`}>{isFa ? "فهرست فایل‌ها" : "File directory"}</a>
+            </Button>
             <Button
               variant="outline"
               size="sm"

@@ -11,6 +11,7 @@ const withNextIntl = createNextIntlPlugin({
 const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
+  skipTrailingSlashRedirect: true,
   images: {
     remotePatterns: [
       {
@@ -59,7 +60,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/:all*(svg|jpg|jpeg|png|webp|ico|woff2|woff)",
+        source: "/:asset((?!(?:en/|fa/)?directory(?:/|$)).*\\.(?:svg|jpg|jpeg|png|webp|ico|woff2|woff))",
         headers: [
           {
             key: "Cache-Control",
@@ -68,7 +69,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/:locale(en|fa)/:path*",
+        source: "/:locale(en|fa)/:path((?!directory(?:/|$)).*)?",
         headers: [
           {
             key: "Cache-Control",
@@ -76,10 +77,24 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        source: "/:directory((?:en|fa)/directory(?:/[^/]+)*/)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=300",
+          },
+        ],
+      },
     ];
   },
   async redirects() {
     return [
+      {
+        source: "/:path((?!(?:en/|fa/)?directory(?:/|$)).+)/",
+        destination: "/:path",
+        permanent: true,
+      },
       {
         source: "/:locale(en|fa)/community-guidelines",
         destination: "/:locale/guidelines",

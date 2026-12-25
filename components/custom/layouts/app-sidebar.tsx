@@ -3,6 +3,7 @@
 import {
   BookOpen,
   Download,
+  Folder,
   Globe,
   Layers,
   MessagesSquare,
@@ -45,6 +46,12 @@ export function AppSidebar() {
       title: t("download"),
       url: `/${locale}/download`,
       icon: Download,
+      out: false,
+    },
+    {
+      title: isFa ? "فهرست فایل‌ها" : "File directory",
+      url: `/${locale}/directory`,
+      icon: Folder,
       out: false,
     },
     {

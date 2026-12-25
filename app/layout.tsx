@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Parch Linux is an Arch-based GNU/Linux distribution with automatic Btrfs snapshot rollbacks, ParchStore, Kernel Manager, and full Persian/RTL support.",
   icons: {
-    icon: "/favicon.ico",
+    icon: { url: "/logo.svg", type: "image/svg+xml", sizes: "any" },
     apple: "/presskit/png/Parch_normal.png",
   },
 };

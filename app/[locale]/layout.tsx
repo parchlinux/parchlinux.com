@@ -37,8 +37,6 @@ const estedad = localFont({
   display: "swap",
 });
 
-export const dynamic = "force-static";
-
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
